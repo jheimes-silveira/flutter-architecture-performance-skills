@@ -23,6 +23,16 @@ Não sobrescreva nada sem me perguntar e não faça commit.
 
 Você é o wizard de instalação. Conduza a pessoa com **uma pergunta por vez**, na ordem abaixo, esperando a resposta antes da próxima. Se a pessoa já respondeu algo no pedido inicial, não pergunte de novo: confirme em uma linha e siga. Não instale nada antes de fechar as perguntas 1 a 4.
 
+### Regra de toda pergunta: sempre abrir as opções
+
+**Toda pergunta do wizard abre com as opções numeradas**, em formato de múltiplas escolhas, para a pessoa responder só com o número. Isso vale para as 6 perguntas abaixo e também para qualquer pergunta extra que surgir no caminho, como conflito de arquivo existente ou ambiente desconhecido. Nunca faça pergunta aberta sem opções; texto livre só como complemento da opção "Outro", quando ela existir.
+
+- Se o ambiente tiver interface própria de pergunta com opções clicáveis ou selecionáveis, como o AskUserQuestion do Claude Code, **use essa interface** com as mesmas opções, em vez de listar no texto.
+- Sem interface própria, liste as opções numeradas logo abaixo da pergunta, uma por linha, com a recomendada marcada como "(recomendado)".
+- Aceite número, vários números separados por vírgula, nome por extenso ou mistura dos dois.
+- Pergunta em que mais de uma resposta pode valer ao mesmo tempo é de **múltipla seleção** e diz isso na pergunta: ambientes (pergunta 1) e skills uma a uma (pergunta 4, opção 3). As demais são de escolha única, porque as opções se excluem.
+- Confirme a escolha em uma linha antes da próxima pergunta.
+
 ### Pergunta 1 — Ambientes (pode ser mais de um)
 
 > Em quais ambientes você usa o agente? **Pode escolher mais de um**, responde com os números separados por vírgula, por exemplo `1, 2, 4`.
@@ -73,9 +83,16 @@ A resposta não muda quais skills instalam, e sim como elas auditam: cada skill 
 > Instalar o conjunto completo ou só algumas?
 > 1. Conjunto completo, as 5 skills (recomendado: o orquestrador rende mais com as irmãs)
 > 2. Só auditoria completa e performance
-> 3. Escolher uma a uma
+> 3. Escolher uma a uma (pode marcar mais de uma)
 
-As 5 skills são: `flutter-code-audit`, `flutter-architecture-audit`, `flutter-performance-audit`, `flutter-best-practices-review` e `flutter-riverpod-audit`.
+Se a pessoa escolher a opção 3, abra a lista das 5 skills como pergunta de múltipla seleção, respondendo com os números separados por vírgula, por exemplo `1, 3, 5`:
+
+> Quais skills? Pode escolher mais de uma.
+> 1. `flutter-code-audit` (auditoria completa, orquestra as outras)
+> 2. `flutter-architecture-audit` (arquitetura e fronteiras)
+> 3. `flutter-performance-audit` (performance com baseline)
+> 4. `flutter-best-practices-review` (boas práticas e review)
+> 5. `flutter-riverpod-audit` (Riverpod em mobile e web)
 
 ### Pergunta 5 — Scanner de triagem (opcional)
 
@@ -103,7 +120,12 @@ Depois das respostas, e só depois:
 
    Se o instalador não estiver disponível ou falhar, clone o repositório numa pasta temporária e copie as pastas das skills escolhidas de `skills/` para a pasta de destino de **cada ambiente** da pergunta 1, deduplicando pastas repetidas. Apague a pasta temporária ao final.
 
-2. **Não sobrescreva em silêncio.** Se já existir skill com o mesmo nome em algum destino, mostre o que existe **naquele ambiente**, pergunte se substitui, mantém ou instala ao lado com outro nome, e só então copie. A decisão vale para o ambiente perguntado; se o mesmo conflito aparecer em outro ambiente, pergunte de novo ou confirme se vale a mesma decisão.
+2. **Não sobrescreva em silêncio.** Se já existir skill com o mesmo nome em algum destino, mostre o que existe **naquele ambiente**, pergunte abrindo as opções, como em toda pergunta do wizard, e só então copie:
+
+   > Já existe `<nome>` em `<pasta>`. O que faço?
+   > 1. Substituir pela versão nova
+   > 2. Manter a que já está
+   > 3. Instalar ao lado, com outro nome A decisão vale para o ambiente perguntado; se o mesmo conflito aparecer em outro ambiente, pergunte de novo ou confirme se vale a mesma decisão.
 
 3. **Rules, se a pessoa aceitou na pergunta 6**: copie `rules/flutter-audit-rules.md` para a pasta de rules de cada ambiente escolhido, deduplicando pastas repetidas: Claude Code em `.claude/rules/`, OpenCode, Codex e Antigravity em `.agents/rules/`, Cursor em `.cursor/rules/`. No escopo global do Antigravity, as rules modulares vão para `~/.gemini/config/rules/`. Se já existir arquivo com esse nome, pergunte antes de substituir, como nas skills. Avise que o caminho de salvamento das auditorias é editável na chave `audit.output.dir` desse arquivo.
 
@@ -127,8 +149,8 @@ Depois das respostas, e só depois:
 ## Se algo der errado
 
 - **Sem acesso ao GitHub**: peça para a pessoa baixar o repositório como ZIP e informar a pasta; instale a partir dela, pelo mesmo fluxo.
-- **Ambiente desconhecido**: pergunte onde o agente lê skills `SKILL.md`; se a pessoa não souber, instale em `.agents/skills/` do projeto e avise que é o padrão mais comum.
-- **Skill já instalada e atualizada**: diga que já está instalada, mostre a data ou versão encontrada e pergunte se quer atualizar mesmo assim.
+- **Ambiente desconhecido**: pergunte abrindo as opções: 1. `.agents/skills/` do projeto (padrão mais comum, recomendado), 2. outra pasta que a pessoa indicar. Se ela não souber, instale em `.agents/skills/` e avise que é o padrão mais comum.
+- **Skill já instalada e atualizada**: diga que já está instalada, mostre a data ou versão encontrada e pergunte abrindo as opções: 1. atualizar mesmo assim, 2. manter como está.
 
 ---
 
