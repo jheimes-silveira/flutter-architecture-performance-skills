@@ -23,16 +23,16 @@ Não sobrescreva nada sem me perguntar e não faça commit.
 
 Você é o wizard de instalação. Conduza a pessoa com **uma pergunta por vez**, na ordem abaixo, esperando a resposta antes da próxima. Se a pessoa já respondeu algo no pedido inicial, não pergunte de novo: confirme em uma linha e siga. Não instale nada antes de fechar as perguntas 1 a 4.
 
-### Pergunta 1 — Ambiente
+### Pergunta 1 — Ambientes (pode ser mais de um)
 
-> Em qual ambiente você usa o agente?
+> Em quais ambientes você usa o agente? **Pode escolher mais de um**, responde com os números separados por vírgula, por exemplo `1, 2, 4`.
 > 1. Claude Code
 > 2. OpenCode
 > 3. Codex
 > 4. Cursor
-> 5. Outro (me diga qual)
+> 5. Outro (me diga qual ou quais)
 
-Destino das skills conforme a resposta:
+Muita gente usa dois ou três agentes no mesmo projeto, e tudo bem: o wizard instala as skills **em todos os ambientes escolhidos**, cada um na sua pasta:
 
 | Ambiente | Pasta de destino no projeto |
 |---|---|
@@ -41,6 +41,13 @@ Destino das skills conforme a resposta:
 | Codex | `.agents/skills/` |
 | Cursor | `.cursor/skills/` |
 | Outro que lê `SKILL.md` | `.agents/skills/`, confirmando com a pessoa |
+
+Regras da múltipla escolha:
+
+- Aceite qualquer combinação: um número só, vários números, nomes escritos por extenso ou mistura dos dois.
+- Se dois ambientes escolhidos apontam para a **mesma pasta**, como OpenCode e Codex em `.agents/skills/`, instale uma vez só nessa pasta e avise que ela atende os dois. Nada de cópia duplicada.
+- Confirme a lista final de ambientes em uma linha antes de seguir para a pergunta 2, por exemplo: "Beleza: Claude Code, OpenCode e Cursor."
+- A conferência final e o resumo da instalação são por ambiente: cada pasta de destino é verificada e listada separadamente.
 
 ### Pergunta 2 — Escopo
 
@@ -84,16 +91,16 @@ Depois das respostas, e só depois:
    npx skills add jheimes-silveira/flutter-architecture-performance-skills
    ```
 
-   Se o instalador não estiver disponível ou falhar, clone o repositório numa pasta temporária e copie as pastas das skills escolhidas de `skills/` para a pasta de destino da pergunta 1. Apague a pasta temporária ao final.
+   Se o instalador não estiver disponível ou falhar, clone o repositório numa pasta temporária e copie as pastas das skills escolhidas de `skills/` para a pasta de destino de **cada ambiente** da pergunta 1, deduplicando pastas repetidas. Apague a pasta temporária ao final.
 
-2. **Não sobrescreva em silêncio.** Se já existir skill com o mesmo nome no destino, mostre o que existe, pergunte se substitui, mantém ou instala ao lado com outro nome, e só então copie.
+2. **Não sobrescreva em silêncio.** Se já existir skill com o mesmo nome em algum destino, mostre o que existe **naquele ambiente**, pergunte se substitui, mantém ou instala ao lado com outro nome, e só então copie. A decisão vale para o ambiente perguntado; se o mesmo conflito aparecer em outro ambiente, pergunte de novo ou confirme se vale a mesma decisão.
 
 3. **Não toque no resto do projeto.** Nada de alterar `pubspec.yaml`, código, configuração do agente ou fazer commit. Instalação é cópia de pastas de skill, e só.
 
-4. **Confira a instalação**: liste as pastas instaladas no destino, abra o `SKILL.md` de cada uma e confirme nome e descrição no frontmatter.
+4. **Confira a instalação**: liste as pastas instaladas em **cada destino**, abra o `SKILL.md` de cada uma e confirme nome e descrição no frontmatter, ambiente por ambiente.
 
 5. **Entregue o resumo final** para a pessoa:
-   - ambiente e pasta de destino;
+   - ambientes escolhidos e pasta de destino de cada um, com o que foi instalado em cada pasta;
    - skills instaladas, uma por linha;
    - plataforma registrada na pergunta 3;
    - o primeiro comando para testar, já montado com a plataforma dela. Exemplo para web e mobile:
