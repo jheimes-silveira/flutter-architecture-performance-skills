@@ -1,0 +1,74 @@
+---
+name: flutter-code-audit
+description: Orquestra auditoria completa de código Flutter/Dart unindo arquitetura, performance, boas práticas, testes, segurança básica e CI, com relatório deduplicado, severidades, plano em lotes e verificação. Use para auditar projeto, branch, PR ou codebase antes de release/refatoração.
+---
+
+# Flutter Code Audit
+
+Esta skill orquestra as demais. Ela não substitui evidência nem medição.
+
+## Escopo e segurança
+
+1. Confirme alvo: projeto inteiro, feature, branch, PR ou diff.
+2. Comece somente leitura. Correção só com autorização e em lotes revisáveis.
+3. Nunca copie segredo, token, dado pessoal ou payload real para o relatório. Se encontrar segredo, reporte local e tipo, sem o valor, e recomende rotação.
+4. Não execute script de terceiro sem ler o que ele faz. Prefira comandos oficiais do projeto.
+5. Registre commit/versão auditada e o que ficou fora do escopo.
+
+## Sequência
+
+1. **Inventário**: stack, plataformas, estado/DI, features, packages, rotas, dados, testes e CI.
+2. **Baseline**: `flutter analyze`, testes relevantes e métricas de performance do cenário crítico.
+3. **Arquitetura**: aplique `flutter-architecture-audit`.
+4. **Performance**: aplique `flutter-performance-audit`, separando medido de suspeita.
+5. **Boas práticas**: aplique `flutter-best-practices-review`.
+6. **Risco transversal**: permissões, multi-tenancy, sessão, logs, dependências e release.
+7. **Deduplicação**: um achado por causa raiz, mesmo se aparecer em três checklists.
+8. **Plano**: lotes pequenos, reversíveis, com aceite, teste, métrica e rollback.
+
+## Severidade
+
+- **P0**: segurança, privacidade, perda de dados ou release inviável.
+- **P1**: defeito/gargalo provável com impacto alto.
+- **P2**: dívida relevante de manutenção ou qualidade.
+- **P3**: melhoria opcional.
+
+Cada achado precisa de evidência, impacto, correção mínima e forma de verificar. Achado sem evidência vira pergunta `[CONFIRMAR]`, não conclusão.
+
+## Saída
+
+```markdown
+# Auditoria Flutter — [alvo e versão]
+
+## Veredito executivo
+[Estado geral, maior força, maior risco, recomendação]
+
+## Escopo e baseline
+- Auditado:
+- Fora do escopo:
+- Comandos e resultados:
+- Métricas:
+
+## Achados priorizados
+| Sev. | Achado | Evidência | Impacto | Correção mínima |
+|---|---|---|---|---|
+
+## Plano em lotes
+### Lote 0 — contenção
+### Lote 1 — correção de maior impacto
+### Lote 2 — estrutura e qualidade
+### Lote 3 — opcionais
+
+## Não mexer agora
+## Perguntas [CONFIRMAR]
+```
+
+## Gate de conclusão
+
+Não declare auditoria completa se:
+
+- o alvo ou a versão não foram identificados;
+- analyze/testes não rodaram e isso não foi declarado;
+- performance foi julgada sem baseline nem ressalva;
+- achados não têm evidência verificável;
+- o plano mistura contenção urgente com refatoração opcional.
