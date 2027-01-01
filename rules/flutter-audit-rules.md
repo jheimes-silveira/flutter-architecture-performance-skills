@@ -1,3 +1,8 @@
+---
+trigger: model_decision
+description: Onde salvar as referências das auditorias Flutter e como resolver o caminho audit.output.dir
+---
+
 # Flutter Audit — rules
 
 Arquivo de configuração das skills de auditoria Flutter. **Edite à vontade**:
