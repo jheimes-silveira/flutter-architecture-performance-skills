@@ -1,6 +1,6 @@
 ---
 name: flutter-performance-audit
-description: Audita performance Flutter/Dart com medição (jank, rebuilds, listas, imagens, isolates, startup, bundle web, memória, rede, cache local-first e sincronização). Use para app lento, tela travando, lista pesada, chat em tempo real, Flutter Web lento ou antes de otimizar sem baseline.
+description: Audita performance Flutter/Dart com medição (jank, rebuilds, listas, imagens, isolates, startup, bundle web, memória, rede, cache local-first e sincronização). Use para app lento, tela travando, lista pesada, chat em tempo real, Flutter Web lento ou antes de otimizar sem baseline (performance audit, jank, profiling, rebuild). Não use para decidir camadas ou convenção de código.
 ---
 
 # Flutter Performance Audit
@@ -111,3 +111,11 @@ Registre aparelho/navegador, build, massa de dados, rede e passos de reproduçã
 - Trocar arquitetura inteira para resolver uma lista mal virtualizada.
 - Usar isolate para trabalho pequeno e pagar cópia de dados.
 - Declarar vitória por sensação, sem repetir o cenário medido.
+
+## Referências oficiais
+
+- Boas práticas: https://docs.flutter.dev/perf/best-practices
+- Performance de UI: https://docs.flutter.dev/perf/ui-performance
+- Performance web: https://docs.flutter.dev/perf/web-performance
+
+Meça em profile/release no alvo real. Número de debug não entra como evidência.
