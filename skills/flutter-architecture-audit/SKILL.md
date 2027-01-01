@@ -1,0 +1,110 @@
+---
+name: flutter-architecture-audit
+description: Audita arquitetura Flutter/Dart (Clean Architecture, MVVM, feature-first, Riverpod, BLoC/Cubit, Provider, GetX, go_router, DI, repositories, services, modularização e fronteiras entre camadas). Use ao revisar estrutura, decidir onde um código pertence, avaliar dívida arquitetural ou planejar refatoração sem reescrever o app.
+---
+
+# Flutter Architecture Audit
+
+Audite a arquitetura que o projeto **já usa**. Não imponha Clean Architecture, Riverpod ou BLoC por preferência.
+
+## Regras inegociáveis
+
+1. Comece somente leitura. Só altere código se o usuário pedir correção.
+2. Detecte antes de julgar: `pubspec.yaml`, `analysis_options.yaml`, estrutura de `lib/`, rotas, DI, estado, testes e CI.
+3. Toda afirmação precisa de evidência `arquivo:linha`, comando executado ou ausência verificada. Sem evidência, marque `[CONFIRMAR]`.
+4. Separe fato, inferência e recomendação.
+5. Não recomende camada, package ou abstração sem um custo atual que ela pague.
+6. Não copie segredos, tokens, dados pessoais ou trechos sensíveis para o relatório.
+
+## Fluxo
+
+### 1. Mapa do projeto
+
+Registre:
+
+- Flutter/Dart e plataformas alvo (mobile, web, desktop);
+- gerência de estado e DI reais, não as desejadas;
+- organização: feature-first, layer-first ou híbrida;
+- features, packages internos e dependências entre eles;
+- roteamento, autenticação, permissões e multi-tenancy;
+- fontes de dados: API, banco local, realtime, cache e sincronização;
+- testes, lints, CI e comandos oficiais do repositório.
+
+### 2. Fronteiras
+
+Verifique, com exemplos reais:
+
+- View contém regra de negócio, acesso a rede/banco ou decisão de domínio?
+- ViewModel/Cubit/Notifier conhece `BuildContext`, widget ou detalhe de HTTP?
+- Repository é fonte única da verdade ou só repassa chamadas sem política de cache/erro?
+- Service vaza DTO, status HTTP ou exceção de SDK para a UI?
+- Domain existe porque há regra reutilizável/complexa, ou só adiciona indireção?
+- Features importam internals de outras features em vez de uma API pública pequena?
+- `core/` virou depósito de código sem dono?
+- Router, shell ou bootstrap concentram rotas, guards, DI e regra de negócio num arquivo gigante?
+
+### 3. Estado e dependências
+
+- Estado é imutável e explícito, incluindo loading, vazio, erro e sucesso?
+- Há uma única fonte da verdade por entidade?
+- Providers/blocs têm escopo e ciclo de vida corretos, sem vazamento entre tenants/sessões?
+- DI é testável sem service locator global escondido?
+- Dependências apontam numa direção só, sem ciclos?
+
+### 4. Escala e manutenção
+
+- Arquivos e classes grandes demais para revisar com segurança;
+- duplicação entre features que já divergiu;
+- contratos de API sem versionamento, mapeamento ou tratamento de erro tipado;
+- feature flags, flavors e ambientes misturados ao código de negócio;
+- Design System com tokens/componentes reutilizados ou telas reinventando padrões;
+- testes cobrem fronteiras e fluxos críticos, não só widgets isolados.
+
+## Classificação
+
+- **P0**: risco de segurança, perda/corrupção de dados, vazamento entre tenants ou bloqueio de release.
+- **P1**: defeito provável, custo alto de mudança ou gargalo comprovado.
+- **P2**: dívida que aumenta custo de manutenção.
+- **P3**: melhoria opcional ou preferência estilística.
+
+Não infle severidade para parecer rigoroso.
+
+## Saída
+
+```markdown
+# Auditoria de arquitetura Flutter
+
+## Veredito
+[2-4 frases: padrão detectado, maior força, maior risco]
+
+## Mapa detectado
+- Estado/DI:
+- Organização:
+- Dados:
+- Rotas/permissões:
+- Testes/CI:
+
+## Achados
+### [P1] Título curto
+- Evidência: `lib/...:linha`
+- Impacto:
+- Correção mínima:
+- Alternativa maior, se houver:
+- Como verificar:
+
+## Plano em lotes
+1. Lote seguro e reversível
+2. Lote estrutural
+3. Lote opcional
+
+## Não mexer agora
+[O que está bom ou não paga refatoração]
+```
+
+## Anti-padrões da auditoria
+
+- Recomendar reescrita sem prova de que evolução incremental falhou.
+- Criar use case para cada chamada simples de repository.
+- Transformar toda feature em package antes de existir parede de compilação útil.
+- Trocar a biblioteca de estado como primeira recomendação.
+- Confundir quantidade de pastas com qualidade arquitetural.
