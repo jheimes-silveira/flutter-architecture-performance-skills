@@ -1,16 +1,17 @@
-# 🌐 flutter-web-riverpod-audit — painel SaaS sem vazamento
+# 🌊 flutter-riverpod-audit — Riverpod sem estado vazando
 
-[← Voltar ao README](../../README.md) · [Ver a skill](../../skills/flutter-web-riverpod-audit/SKILL.md)
+[← Voltar ao README](../../README.md) · [Ver a skill](../../skills/flutter-riverpod-audit/SKILL.md)
 
-> **Em uma frase:** é a especialista em painel Flutter Web com Riverpod 3: multi-tenancy, sessão, permissões, realtime, local-first e conversas densas, onde o erro caro é dado de um cliente aparecendo para outro.
+> **Em uma frase:** é a especialista em Riverpod para mobile, web ou os dois: grafo de providers, ciclo de vida, sessão e tenant, permissões, realtime, local-first e telas densas, onde o erro caro é estado velho sobrevivendo à troca de conta.
 
 > **Antes de auditar, ela pergunta o alvo:** 1. Mobile, 2. Web ou 3. Web e mobile, e adapta o checklist à plataforma escolhida. Se você já disse a plataforma no pedido, ela não pergunta de novo.
 
 
 ## O que ela faz
 
-- Audita o delta web/Riverpod sobre a base: providers, ciclo de vida, `keepAlive`, descarte e estado que sobrevive à troca de tenant.
-- Confere `go_router`: guards, deep links, rotas por feature e o que acontece no refresh do navegador.
+- Detecta versão e estilo antes de julgar: Riverpod 2 ou 3, code generation ou manual, legado presente, `riverpod_lint` no CI.
+- Audita o delta Riverpod sobre a base: inventário e grafo de providers, tipo certo para cada estado, `ref.watch`/`read`/`listen`/`select`, `keepAlive`, family e descarte.
+- Confere `go_router`: guards, deep links, rotas por feature, refresh no navegador e retomada no mobile.
 - Examina Dio e Supabase: cliente HTTP com dono claro, sessão, permissão conferida no servidor e não só escondida na UI.
 - Olha realtime e local-first: assinatura que não cancela, cache que não limpa, rascunho que vaza entre contas.
 - Exige matriz de tenant/sessão provando a limpeza de providers, cache, subscriptions e rascunhos.
@@ -20,27 +21,29 @@
 
 **Use quando:**
 
-- seu produto é painel web multi-tenant em Flutter com Riverpod;
+- seu app ou painel usa Riverpod, no mobile, na web ou nos dois;
+- providers viraram uma teia e ninguém sabe quem depende de quem;
+- estado sobrevive à troca de conta, de empresa ou à navegação sem ninguém ter decidido isso;
 - troca de conta ou de empresa é um fluxo real e precisa de prova de isolamento;
 - conversas em tempo real, cache local e sincronização fazem parte do produto;
 - permissão por plano e por papel precisa ser auditada além do botão escondido.
 
 **Não use quando:**
 
-- o app é mobile e o tema é arquitetura geral → [flutter-architecture-audit](flutter-architecture-audit.md);
+- o tema é arquitetura geral sem foco em estado → [flutter-architecture-audit](flutter-architecture-audit.md);
 - o estado é BLoC/Cubit. Esta skill declara o viés no nome, sem fingir neutralidade;
-- o gargalo é só frame e rebuild genérico → [flutter-performance-audit](flutter-performance-audit.md) mede, e esta aprofunda o contexto web.
+- o gargalo é só frame e rebuild genérico → [flutter-performance-audit](flutter-performance-audit.md) mede, e esta aprofunda o contexto Riverpod.
 
 </details>
 
 <details>
 <summary><strong>👉 Clique: a melhor forma de utilizar, passo a passo</strong></summary>
 
-1. **Conte o modelo de tenancy**: conta é empresa? Usuário troca de empresa sem deslogar? Isso muda a auditoria inteira.
-2. **Peça a matriz de tenant/sessão primeiro.** É o teste que separa painel profissional de painel com sorte.
-3. **Audite o refresh e o deep link.** Web de verdade sobrevive a F5 no meio do fluxo.
+1. **Conte a plataforma e o modelo de conta**: mobile, web ou os dois? Conta é empresa? Usuário troca de empresa sem deslogar? Isso muda a auditoria inteira.
+2. **Peça o inventário de providers primeiro.** Grafo na mesa, achado depois.
+3. **Peça a matriz de tenant/sessão.** É o teste que separa app profissional de app com sorte.
 4. **Confira permissão no servidor.** Esconder botão é UX; negar no backend é segurança.
-5. **Meça conversas densas com baseline** antes de otimizar cache ou lista. Ver [flutter-performance-audit](flutter-performance-audit.md).
+5. **Meça telas densas com baseline** antes de otimizar cache ou lista. Ver [flutter-performance-audit](flutter-performance-audit.md).
 
 </details>
 
@@ -48,21 +51,21 @@
 <summary><strong>👉 Clique: prompts prontos para copiar e colar</strong></summary>
 
 ```text
-Use flutter-web-riverpod-audit neste painel. Conta é empresa
+Use flutter-riverpod-audit neste app. Conta é empresa
 e o usuário troca de empresa sem deslogar. Quero a matriz de
 tenant/sessão provando limpeza de providers, cache,
 subscriptions e rascunhos. Somente leitura.
 ```
 
 ```text
-Use flutter-web-riverpod-audit nas rotas e guards.
+Use flutter-riverpod-audit nas rotas e guards.
 Teste mentalmente refresh e deep link em cada área logada
 e aponte onde a sessão pode vazar ou quebrar.
 ```
 
 ```text
 Nosso realtime de conversas às vezes duplica mensagem.
-Use flutter-web-riverpod-audit para auditar assinatura,
+Use flutter-riverpod-audit para auditar assinatura,
 cancelamento e reconciliação com o cache local-first.
 ```
 
@@ -71,6 +74,7 @@ cancelamento e reconciliação com o cache local-first.
 <details>
 <summary><strong>👉 Clique: o que você recebe de volta</strong></summary>
 
+- Inventário de providers com tipo, ciclo de vida, família e quem consome.
 - Matriz de tenant/sessão com o que precisa ser provado e o que já está provado.
 - Achados de provider, rota, sessão e realtime com severidade e evidência.
 - Riscos de vazamento entre contas tratados como P0, sem eufemismo.
@@ -95,14 +99,15 @@ A pergunta de plataforma vem antes de tudo: **1. Mobile (Android e/ou iOS)**, **
 <details>
 <summary><strong>👉 Clique: alinhamento com a skill, seção por seção</strong></summary>
 
-Esta página espelha a skill `flutter-web-riverpod-audit` na mesma ordem em que ela trabalha:
+Esta página espelha a skill `flutter-riverpod-audit` na mesma ordem em que ela trabalha:
 
-1. **Pergunta de plataforma**: confirma o alvo nas 3 opções; só mobile redireciona para a skill irmã, web e mobile audita aqui só o delta web.
-2. **Mapa obrigatório**: Riverpod, rotas, dados, identidade, UI e entrega, antes de qualquer achado.
-3. **Arquitetura**: providers, ciclo de vida, fronteira com as skills irmãs de arquitetura e performance.
-4. **Performance web e conversas**: bundle, realtime, cache local-first e telas densas medidas.
-5. **Qualidade e risco**: permissão no servidor, vazamento entre tenants como P0.
-6. **Saída**: matriz de contexto tenant/sessão e cenários medidos.
+1. **Pergunta de plataforma**: confirma o alvo nas 3 opções, mobile, web ou web e mobile, e registra a escolha no relatório.
+2. **Versão e estilo**: Riverpod 2 ou 3, code generation ou manual, legado e lint, antes de qualquer julgamento.
+3. **Inventário e grafo**: providers, tipos, ciclo de vida, family e dependências na mesa.
+4. **`ref` e assíncrono**: watch/read/listen/select, `AsyncValue`, mutação, erro e retry.
+5. **Sessão, rotas e dados**: tenant, permissão no servidor, `go_router`, realtime e local-first.
+6. **Delta por plataforma**: mobile, web ou os dois, cada um com seu checklist e baseline.
+7. **Saída**: inventário de providers, matriz de contexto e cenários medidos por plataforma.
 
 Se o produto também tem app Android/iOS, a matriz de contexto ganha uma coluna por plataforma: a mesma conta trocando de empresa no mobile e na web precisa provar a mesma limpeza de sessão, cache e rascunho.
 
@@ -112,7 +117,7 @@ Se o produto também tem app Android/iOS, a matriz de contexto ganha uma coluna 
 
 | Situação | Par ideal |
 |---|---|
-| Auditoria completa do painel | [flutter-code-audit](flutter-code-audit.md) orquestra e esta especializa |
+| Auditoria completa do app ou painel | [flutter-code-audit](flutter-code-audit.md) orquestra e esta especializa |
 | Conversas travando | [flutter-performance-audit](flutter-performance-audit.md) |
 | Router monolítico | [flutter-architecture-audit](flutter-architecture-audit.md) |
 

@@ -66,7 +66,7 @@ No escopo global, use a pasta equivalente na home da pessoa, por exemplo `~/.cla
 > 2. Web
 > 3. Web e mobile
 
-A resposta não muda quais skills instalam, e sim como elas auditam: cada skill pergunta a plataforma antes de auditar, e esta resposta já deixa o alvo registrado para a primeira auditoria. Se a resposta for só mobile, avise que a skill `flutter-web-riverpod-audit` é especialização web e pode ficar de fora na próxima pergunta.
+A resposta não muda quais skills instalam, e sim como elas auditam: cada skill pergunta a plataforma antes de auditar, e esta resposta já deixa o alvo registrado para a primeira auditoria.
 
 ### Pergunta 4 — Quais skills
 
@@ -75,7 +75,7 @@ A resposta não muda quais skills instalam, e sim como elas auditam: cada skill 
 > 2. Só auditoria completa e performance
 > 3. Escolher uma a uma
 
-As 5 skills são: `flutter-code-audit`, `flutter-architecture-audit`, `flutter-performance-audit`, `flutter-best-practices-review` e `flutter-web-riverpod-audit`.
+As 5 skills são: `flutter-code-audit`, `flutter-architecture-audit`, `flutter-performance-audit`, `flutter-best-practices-review` e `flutter-riverpod-audit`.
 
 ### Pergunta 5 — Scanner de triagem (opcional)
 

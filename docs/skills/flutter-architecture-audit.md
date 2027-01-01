@@ -29,7 +29,7 @@
 
 - o sintoma é lentidão ou jank → [flutter-performance-audit](flutter-performance-audit.md);
 - a revisão é de um PR específico → [flutter-best-practices-review](flutter-best-practices-review.md);
-- o painel é Flutter Web com Riverpod e o problema é tenant, sessão ou realtime → [flutter-web-riverpod-audit](flutter-web-riverpod-audit.md).
+- o app ou painel usa Riverpod e o problema é provider, ciclo de vida, tenant, sessão ou realtime → [flutter-riverpod-audit](flutter-riverpod-audit.md).
 
 </details>
 
@@ -111,7 +111,7 @@ Em mobile, platform channel e código nativo Android/iOS entram no mapa de front
 |---|---|
 | Retrato completo do projeto | [flutter-code-audit](flutter-code-audit.md) orquestra |
 | Estrutura ok, tela lenta | [flutter-performance-audit](flutter-performance-audit.md) |
-| Painel web multi-tenant | [flutter-web-riverpod-audit](flutter-web-riverpod-audit.md) |
+| Painel web multi-tenant | [flutter-riverpod-audit](flutter-riverpod-audit.md) |
 
 [← Voltar ao README](../../README.md)
 
