@@ -21,9 +21,15 @@ RULES = [
     ("print", re.compile(r"(?<![\w.])print\s*\("), "print em código: prefira logger sanitizado."),
     ("todo", re.compile(r"\b(?:TODO|FIXME|HACK)\b"), "Marcador de dívida técnica."),
     ("dynamic", re.compile(r"\bdynamic\b"), "dynamic: confirme se um tipo forte é viável."),
-    ("force-unwrap", re.compile(r"\w!(?:\.|;|,|\)|\s)"), "Force unwrap: confirme caminho de falha."),
+    ("force-unwrap", re.compile(r"\w!(?=[.;,)\]]|\s*$)"), "Force unwrap: confirme caminho de falha."),
 ]
 LARGE_FILE_LINES = 800
+
+
+def mask(line: str) -> str:
+    """Mascara literais para o relatório não vazar segredo nem dado pessoal."""
+    line = re.sub(r"'[^']*'|\"[^\"]*\"", "'…'", line)
+    return re.sub(r"\b\d{6,}\b", "…", line)
 SKIP_DIRS = {".git", ".dart_tool", "build", "ios", "android", "macos", "windows", "linux"}
 
 
@@ -32,6 +38,8 @@ def scan(root: Path) -> dict:
     dart_files = []
     for path in root.rglob("*.dart"):
         if any(part in SKIP_DIRS for part in path.relative_to(root).parts):
+            continue
+        if path.name.endswith((".g.dart", ".freezed.dart", ".gr.dart")):
             continue
         dart_files.append(path)
     for path in sorted(dart_files):
@@ -49,7 +57,7 @@ def scan(root: Path) -> dict:
             for match in pattern.finditer(text):
                 line = text.count("\n", 0, match.start()) + 1
                 findings.append({"rule": rule, "file": rel, "line": line,
-                                 "detail": lines[line - 1].strip()[:140], "hint": hint})
+                                 "detail": mask(lines[line - 1].strip())[:140], "hint": hint})
     pubspec = root / "pubspec.yaml"
     deps = []
     if pubspec.exists():
