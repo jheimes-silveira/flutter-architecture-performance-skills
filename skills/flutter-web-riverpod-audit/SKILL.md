@@ -72,6 +72,22 @@ Use o formato de `flutter-code-audit`, acrescentando:
 
 Não recomende trocar Riverpod, sair do Flutter Web ou adotar fornecedor de sync antes de medir e esgotar o lote mínimo.
 
+## Onde salvar as referências da auditoria
+
+Auditoria somente leitura não salva nada por padrão. Quando a pessoa pedir para salvar o relatório ou as referências, concentre **tudo** — relatório, evidências, baselines, capturas, traces e acompanhamentos — em um único lugar, no mesmo espírito dos path templates do AgentSpec:
+
+```text
+docs/audits/features/{feature_name}/{version}/
+  README.md                                  # índice da auditoria
+  audit-{skill}-{YYYY-MM-DD}.md              # relatório
+  baseline-{YYYY-MM-DD}.md                   # medições, quando houver
+  evidence/                                  # capturas, traces e anexos
+```
+
+- `{feature_name}` é a feature auditada em kebab-case minúsculo sem acento; auditoria do app inteiro usa o slug do projeto. `{version}` é `v` + número incremental (`v1`, `v2`).
+- O local é **editável em rules**: se o projeto tiver `flutter-audit-rules.md` com a chave `audit.output.dir`, resolva o caminho a partir dela, substituindo as variáveis. Sem rules, vale o padrão acima. Nunca espalhe referência de auditoria na raiz do repo nem em `docs/` sem feature e versão.
+- Nova rodada da mesma feature reaproveita a versão vigente para acompanhamento; versão nova só com pedido de nova auditoria completa ou mudança relevante de escopo. Feature ou versão ambígua se confirma com a pessoa antes de criar pasta, nunca se inventa.
+
 ## Referências oficiais
 
 - Performance web: https://docs.flutter.dev/perf/web-performance
