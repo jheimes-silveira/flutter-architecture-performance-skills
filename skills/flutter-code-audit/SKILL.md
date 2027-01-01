@@ -1,6 +1,6 @@
 ---
 name: flutter-code-audit
-description: Orquestra auditoria completa de código Flutter/Dart unindo arquitetura, performance, boas práticas, testes, segurança básica e CI, com relatório deduplicado, severidades, plano em lotes e verificação. Use para auditar projeto, branch, PR ou codebase antes de release/refatoração.
+description: Orquestra auditoria completa de código Flutter/Dart unindo arquitetura, performance, boas práticas, testes, segurança básica e CI, com relatório deduplicado, severidades, plano em lotes e verificação. Use para auditar projeto, branch ou codebase inteiro antes de release/refatoração (full audit, code audit). Não use para review rápido de diff pequeno, que é de flutter-best-practices-review.
 ---
 
 # Flutter Code Audit
@@ -23,6 +23,8 @@ Esta skill orquestra as demais. Ela não substitui evidência nem medição.
 4. **Performance**: aplique `flutter-performance-audit`, separando medido de suspeita.
 5. **Boas práticas**: aplique `flutter-best-practices-review`.
 6. **Risco transversal**: permissões, multi-tenancy, sessão, logs, dependências e release.
+
+Se alguma skill irmã não estiver instalada no agente, não trave: aplique o checklist mínimo dela a partir desta skill, declare a limitação no relatório e recomende instalar o conjunto completo. Um achado tem um dono; quando duas skills discordarem, vence a documentação oficial, depois este núcleo, depois complemento de terceiro.
 7. **Deduplicação**: um achado por causa raiz, mesmo se aparecer em três checklists.
 8. **Plano**: lotes pequenos, reversíveis, com aceite, teste, métrica e rollback.
 
@@ -72,3 +74,9 @@ Não declare auditoria completa se:
 - performance foi julgada sem baseline nem ressalva;
 - achados não têm evidência verificável;
 - o plano mistura contenção urgente com refatoração opcional.
+
+## Referências oficiais
+
+- Ecossistema e política de adoção: `docs/ecossistema-consolidado.md` deste repo.
+- Base oficial: https://github.com/flutter/agent-plugins
+- Formato de skill: https://agentskills.io/specification
