@@ -12,11 +12,14 @@ Funciona no Claude Code, OpenCode, Codex, Cursor e em qualquer agente que leia o
 
 **Em 30 segundos:** instala, pede a auditoria e recebe veredito, achados priorizados e o que **não** mexer agora. Simples assim.
 
----
+> [!IMPORTANT]
+> **Você não instala nada na mão.** Copia o texto abaixo, cola no chat da sua IA, Claude Code, OpenCode, Codex, Cursor ou outro agente, responde a 5 perguntinhas e sai com tudo instalado e funcionando no seu projeto. É isso. O resto desta página é para quem quer entender o que acabou de instalar. 😉
 
-## Instala colando um texto 🧙
+![Copia, cola, pronto: cole no chat da sua IA e o wizard instala tudo no Claude Code, OpenCode, Codex ou Cursor](assets/copia-cola-pronto.jpg)
 
-Não quer caçar pasta de skill na mão? Nem precisa. Copia o texto abaixo, cola no seu agente, Claude Code, OpenCode, Codex, Cursor ou outro que leia `SKILL.md`, e o **wizard de instalação** conduz você com uma pergunta por vez: ambiente, escopo do projeto ou global, plataforma mobile, web ou web e mobile, quais skills e se quer o scanner. Depois ele instala no lugar certo para o seu ambiente, sem sobrescrever nada sem perguntar e sem fazer commit.
+## 🧙 Copia, cola no chat da sua IA, pronto
+
+**Este é o instalador.** Um texto só. Você copia, cola na conversa do seu agente dentro do projeto Flutter, e o wizard faz o resto:
 
 ```text
 Instale as skills do repositório
@@ -26,9 +29,18 @@ Conduza com uma pergunta por vez e só instale depois das minhas respostas.
 Não sobrescreva nada sem me perguntar e não faça commit.
 ```
 
-O roteiro completo do wizard, com a tabela de destino por ambiente e o resumo final que ele entrega, está em [INSTALL.md](INSTALL.md). Prefere instalar na mão? Segue o passo a passo logo abaixo, funciona igual.
+O que acontece depois que você cola:
+
+1. **Ele pergunta o seu ambiente**, Claude Code, OpenCode, Codex, Cursor ou outro, e já sabe a pasta certa de cada um.
+2. **Ele pergunta o escopo**, só neste projeto ou para todos os seus projetos.
+3. **Ele pergunta a plataforma**, mobile Android/iOS, web ou web e mobile, para a auditoria já nascer mirando o alvo certo.
+4. **Ele pergunta quais skills**, o conjunto completo das 5, só auditoria e performance, ou uma a uma, e se você quer o scanner de triagem junto.
+5. **Ele instala e confere**: copia as skills para o lugar certo, sem sobrescrever nada sem perguntar, sem tocar no seu código, sem commit, e te entrega o resumo com o primeiro comando de auditoria já montado para a sua plataforma.
+
+Sem caçar pasta, sem decorar caminho, sem instalador misterioso. O roteiro completo que o seu agente segue está em [INSTALL.md](INSTALL.md), aberto para você ler antes de colar, se quiser. Prefere instalar na mão mesmo assim? O passo a passo manual continua logo abaixo.
 
 ---
+
 
 ## Comece em 3 passos 🚀
 
