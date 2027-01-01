@@ -1,6 +1,6 @@
 # Flutter sob auditoria 🔍
 
-![Flutter sob auditoria: arquitetura, performance e boas práticas](assets/hero-flutter-auditoria.jpg)
+![Flutter sob auditoria: arquitetura, performance e boas práticas para Android, iOS, web e web + mobile](assets/hero-flutter-auditoria.jpg)
 
 > **Seu agente de IA sabe escrever Flutter. Mas ele sabe auditar?**
 
@@ -16,7 +16,7 @@ Funciona no Claude Code, OpenCode, Codex, Cursor e em qualquer agente que leia o
 
 ## Comece em 3 passos 🚀
 
-![Comece em 3 passos: instala, pede a auditoria, recebe o plano](assets/comece-3-passos.jpg)
+![Comece em 3 passos: instala, escolhe a plataforma mobile, web ou web + mobile, recebe o plano](assets/comece-3-passos.jpg)
 
 **1. Instala**
 
@@ -50,7 +50,7 @@ Prefere manual? Copia a pasta da skill para `.agents/skills/` do projeto, ou `.c
 
 ## 5 skills, 1 missão 🎯
 
-![5 skills, 1 missão: auditoria, arquitetura, performance, boas práticas e web com Riverpod](assets/cinco-skills.jpg)
+![5 skills, 1 missão: auditoria, arquitetura, performance, boas práticas e web com Riverpod, para Android, iOS e web](assets/cinco-skills.jpg)
 
 | Skill | Ela resolve | Você pede assim |
 |---|---|---|
@@ -123,7 +123,7 @@ A especialista em painel Flutter Web com Riverpod 3: multi-tenancy, sessão, per
 
 ## Como a auditoria funciona, sem enrolação
 
-![Como a auditoria funciona: mapeia, mede, prioriza, corrige e verifica](assets/fluxo-auditoria.jpg)
+![Como a auditoria funciona: plataforma Android, iOS ou web, mapeia, mede, prioriza, corrige e verifica](assets/fluxo-auditoria.jpg)
 
 0. **Pergunta a plataforma**: mobile, web ou web e mobile. Sem isso, checklist errado para o alvo errado.
 1. **Mapeia** a stack real: estado, DI, rotas, dados, testes e CI. Riverpod não vira BLoC, BLoC não vira Riverpod e Clean Architecture não é religião.
@@ -133,6 +133,21 @@ A especialista em painel Flutter Web com Riverpod 3: multi-tenancy, sessão, per
 5. **Verifica** com teste e medição antes/depois. Se não provou, não declarou vitória.
 
 > **A regra de ouro daqui:** evidência antes de opinião. Achado sem `arquivo:linha`, comando ou medição vira `[CONFIRMAR]`, não conclusão.
+
+---
+
+## Mobile, web ou os dois? A auditoria se adapta 📱🌐
+
+Flutter roda em Android, iOS e web, mas o risco de cada plataforma é diferente. Por isso a primeira pergunta de toda skill é o alvo, com 3 opções, e o checklist muda com a resposta:
+
+| | 📱 Mobile (Android/iOS) | 🌐 Web | 📱🌐 Web e mobile |
+|---|---|---|---|
+| Navegação | Deep link do sistema, voltar do Android, gesto do iOS | Refresh no meio do fluxo, voltar do navegador, estado na URL | Mesmo fluxo provado dos dois jeitos |
+| Vida real | Permissão negada, offline, aparelho fraco, app morto em background | Aba em segundo plano, sessão expirada, várias abas | Troca de conta limpa sessão e cache nas duas plataformas |
+| Entrega | Tamanho do app, lojas, rollout gradual | Bundle, carregamento inicial, cache de assets | Web nova não quebra o mobile ainda na versão anterior da loja |
+| Performance | Startup e frame em aparelho representativo | Primeira tela útil e bundle no navegador | Baseline separado por plataforma, nunca um número só |
+
+Cada página de documentação detalha essa matriz para a sua skill: [auditoria completa](docs/skills/flutter-code-audit.md), [arquitetura](docs/skills/flutter-architecture-audit.md), [performance](docs/skills/flutter-performance-audit.md), [boas práticas](docs/skills/flutter-best-practices-review.md) e [web + Riverpod](docs/skills/flutter-web-riverpod-audit.md).
 
 ---
 
