@@ -81,6 +81,14 @@ As 5 skills são: `flutter-code-audit`, `flutter-architecture-audit`, `flutter-p
 > 1. Sim, copia para `scripts/` do projeto
 > 2. Não, só as skills
 
+### Pergunta 6 — Arquivo de rules editável (recomendado)
+
+> Quer também o arquivo de rules, que define onde as referências de auditoria são salvas e você pode editar quando quiser?
+> 1. Sim, instala o `flutter-audit-rules.md` (recomendado)
+> 2. Não, só as skills, usando o caminho padrão
+
+Com rules, o caminho padrão é `docs/audits/features/{feature_name}/{version}/`, editável na chave `audit.output.dir`, no mesmo espírito dos path templates do AgentSpec. Sem rules, as skills usam esse mesmo padrão, só não dá para mudar o local sem editar a skill.
+
 ## Instalação
 
 Depois das respostas, e só depois:
@@ -95,14 +103,17 @@ Depois das respostas, e só depois:
 
 2. **Não sobrescreva em silêncio.** Se já existir skill com o mesmo nome em algum destino, mostre o que existe **naquele ambiente**, pergunte se substitui, mantém ou instala ao lado com outro nome, e só então copie. A decisão vale para o ambiente perguntado; se o mesmo conflito aparecer em outro ambiente, pergunte de novo ou confirme se vale a mesma decisão.
 
-3. **Não toque no resto do projeto.** Nada de alterar `pubspec.yaml`, código, configuração do agente ou fazer commit. Instalação é cópia de pastas de skill, e só.
+3. **Rules, se a pessoa aceitou na pergunta 6**: copie `rules/flutter-audit-rules.md` para a pasta de rules de cada ambiente escolhido, deduplicando pastas repetidas: Claude Code em `.claude/rules/`, OpenCode e Codex em `.agents/rules/`, Cursor em `.cursor/rules/`. Se já existir arquivo com esse nome, pergunte antes de substituir, como nas skills. Avise que o caminho de salvamento das auditorias é editável na chave `audit.output.dir` desse arquivo.
 
-4. **Confira a instalação**: liste as pastas instaladas em **cada destino**, abra o `SKILL.md` de cada uma e confirme nome e descrição no frontmatter, ambiente por ambiente.
+4. **Não toque no resto do projeto.** Nada de alterar `pubspec.yaml`, código, configuração do agente ou fazer commit. Instalação é cópia de pastas de skill e do arquivo de rules aceito, e só.
 
-5. **Entregue o resumo final** para a pessoa:
+5. **Confira a instalação**: liste as pastas instaladas em **cada destino**, abra o `SKILL.md` de cada uma e confirme nome e descrição no frontmatter, ambiente por ambiente.
+
+6. **Entregue o resumo final** para a pessoa:
    - ambientes escolhidos e pasta de destino de cada um, com o que foi instalado em cada pasta;
    - skills instaladas, uma por linha;
    - plataforma registrada na pergunta 3;
+   - arquivo de rules instalado ou não, e o caminho padrão de salvamento das auditorias, `docs/audits/features/{feature_name}/{version}/`;
    - o primeiro comando para testar, já montado com a plataforma dela. Exemplo para web e mobile:
 
      ```text
