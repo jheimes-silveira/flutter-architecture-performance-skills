@@ -30,3 +30,18 @@ class ScanTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ScannerSafetyTest(unittest.TestCase):
+    def test_masks_literals_and_ignores_generated_and_not_equals(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "a.dart").write_text(
+                "void f() { print('segredo123'); if (a != b) return; }\n"
+            )
+            (root / "b.g.dart").write_text("void g() { print('x'); }\n")
+            result = scan(root)
+            details = " ".join(f["detail"] for f in result["findings"])
+            self.assertNotIn("segredo123", details)
+            self.assertFalse(any(f["rule"] == "force-unwrap" for f in result["findings"]))
+            self.assertEqual(result["dart_files"], 1)
