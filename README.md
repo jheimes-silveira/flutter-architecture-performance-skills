@@ -32,6 +32,8 @@ npx skills add jheimes-silveira/flutter-architecture-performance-skills --skill 
 
 **2. Pede a auditoria** (copia e cola, vai por mim)
 
+Antes de auditar, a skill pergunta o alvo, com 3 opções: **1. Mobile**, **2. Web** ou **3. Web e mobile**. É essa resposta que define o checklist: mobile olha startup, permissões, offline e loja; web olha bundle, refresh, deep link e responsividade; web e mobile audita o compartilhado uma vez e o delta de cada plataforma separado. Já disse a plataforma no pedido? Ela não pergunta de novo.
+
 ```text
 Use flutter-code-audit neste repositório. Somente leitura.
 Quero veredito, achados P0-P3 com evidência, plano em lotes
@@ -123,6 +125,7 @@ A especialista em painel Flutter Web com Riverpod 3: multi-tenancy, sessão, per
 
 ![Como a auditoria funciona: mapeia, mede, prioriza, corrige e verifica](assets/fluxo-auditoria.jpg)
 
+0. **Pergunta a plataforma**: mobile, web ou web e mobile. Sem isso, checklist errado para o alvo errado.
 1. **Mapeia** a stack real: estado, DI, rotas, dados, testes e CI. Riverpod não vira BLoC, BLoC não vira Riverpod e Clean Architecture não é religião.
 2. **Mede** o cenário crítico em profile/release. Debug não prova jank nem ausência dele.
 3. **Prioriza** por impacto: P0 é segurança e perda de dados, P3 é melhoria opcional. Sem drama, sem inflar severidade.
@@ -188,6 +191,9 @@ Ele aponta arquivo Dart gigante, `setState` espalhado, lista sem virtualização
 
 **Ele altera meu código?**
 Não por padrão. Auditoria é somente leitura. Correção só com a sua autorização, em lotes revisáveis.
+
+**Serve para mobile, web ou os dois?**
+Os três. Antes de auditar, a skill pergunta o alvo com 3 opções, mobile, web ou web e mobile, e adapta o checklist e a medição a cada plataforma. Só a especialização `flutter-web-riverpod-audit` é web por definição, e ela confirma o alvo do mesmo jeito.
 
 **Preciso usar Riverpod?**
 Não. A skill de arquitetura detecta o padrão real, BLoC, Cubit, Provider, GetX ou legado, e audita o que existe. Só a especialização web é Riverpod, e ela diz isso no nome.
