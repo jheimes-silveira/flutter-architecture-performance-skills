@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- Wizard de instalação: toda pergunta abre as opções numeradas em formato de múltiplas escolhas, usando a interface de opções do agente quando existe, incluindo perguntas extras de conflito e ambiente desconhecido; escolher skills uma a uma virou lista de múltipla seleção.
+
 - Skill `flutter-web-riverpod-audit` renomeada para `flutter-riverpod-audit`, genérica para mobile, web ou os dois, e reestruturada: detecção de versão e estilo, inventário e grafo de providers, árvore de decisão de tipos, `ref`, ciclo de vida e family, assíncrono e retry, sessão/tenant, rotas, realtime/local-first, delta por plataforma, testes/lint e anti-padrões. Quem instalou com o nome antigo deve reinstalar ou renomear a pasta.
 
 - Wizard de instalação com opção Antigravity (IDE do Google): skills em `.agents/skills/` no projeto e `~/.gemini/config/skills/` no global, rules em `.agents/rules/`.

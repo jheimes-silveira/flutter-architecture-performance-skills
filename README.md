@@ -29,7 +29,7 @@ Conduza com uma pergunta por vez e só instale depois das minhas respostas.
 Não sobrescreva nada sem me perguntar e não faça commit.
 ```
 
-O que acontece depois que você cola:
+O que acontece depois que você cola, com **toda pergunta abrindo as opções numeradas** para você responder só com o número, na interface de opções do seu agente quando ele tem uma:
 
 1. **Ele pergunta os seus ambientes**, Claude Code, OpenCode, Codex, Cursor, Antigravity ou outro, **pode escolher mais de um**, e instala em todos, cada um na pasta certa dele.
 2. **Ele pergunta o escopo**, só neste projeto ou para todos os seus projetos.
