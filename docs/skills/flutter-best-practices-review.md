@@ -4,6 +4,9 @@
 
 > **Em uma frase:** ela revisa código e PR como um especialista sênior revisaria: Effective Dart, widgets, estado imutável, erros tipados, testes, lints, acessibilidade e segurança básica, com comentário acionável em vez de sermão.
 
+> **Antes de auditar, ela pergunta o alvo:** 1. Mobile, 2. Web ou 3. Web e mobile, e adapta o checklist à plataforma escolhida. Se você já disse a plataforma no pedido, ela não pergunta de novo.
+
+
 ## O que ela faz
 
 - Aplica Effective Dart e as convenções do próprio projeto, nessa ordem: o padrão do time manda.

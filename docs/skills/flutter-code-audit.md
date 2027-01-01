@@ -4,6 +4,9 @@
 
 > **Em uma frase:** é o maestro. Ela chama as outras skills, deduplica os achados e entrega um plano único, priorizado e em lotes.
 
+> **Antes de auditar, ela pergunta o alvo:** 1. Mobile, 2. Web ou 3. Web e mobile, e adapta o checklist à plataforma escolhida. Se você já disse a plataforma no pedido, ela não pergunta de novo.
+
+
 ![5 skills, 1 missão](../../assets/cinco-skills.jpg)
 
 ## O que ela faz

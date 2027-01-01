@@ -4,6 +4,9 @@
 
 > **Em uma frase:** ela detecta o padrão que o projeto realmente usa e audita camadas, features, estado, injeção de dependência, rotas e fronteiras, sem impor a arquitetura da moda.
 
+> **Antes de auditar, ela pergunta o alvo:** 1. Mobile, 2. Web ou 3. Web e mobile, e adapta o checklist à plataforma escolhida. Se você já disse a plataforma no pedido, ela não pergunta de novo.
+
+
 ## O que ela faz
 
 - Identifica a stack real: Riverpod, BLoC, Cubit, Provider, GetX ou legado misturado. Audita o que existe, não o que o tutorial mandou.

@@ -4,6 +4,9 @@
 
 > **Em uma frase:** é a especialista em painel Flutter Web com Riverpod 3: multi-tenancy, sessão, permissões, realtime, local-first e conversas densas, onde o erro caro é dado de um cliente aparecendo para outro.
 
+> **Antes de auditar, ela pergunta o alvo:** 1. Mobile, 2. Web ou 3. Web e mobile, e adapta o checklist à plataforma escolhida. Se você já disse a plataforma no pedido, ela não pergunta de novo.
+
+
 ## O que ela faz
 
 - Audita o delta web/Riverpod sobre a base: providers, ciclo de vida, `keepAlive`, descarte e estado que sobrevive à troca de tenant.

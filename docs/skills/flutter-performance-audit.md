@@ -4,6 +4,9 @@
 
 > **Em uma frase:** ela caça o gargalo com baseline e medição em profile/release. Sem número, sem promessa de ganho. Achismo aqui é defeito.
 
+> **Antes de auditar, ela pergunta o alvo:** 1. Mobile, 2. Web ou 3. Web e mobile, e adapta o checklist à plataforma escolhida. Se você já disse a plataforma no pedido, ela não pergunta de novo.
+
+
 ![Antes e depois: otimizar no achismo vira medir antes e depois](../../assets/antes-depois.jpg)
 
 ## O que ela faz
