@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- Skill `flutter-web-riverpod-audit` renomeada para `flutter-riverpod-audit`, genérica para mobile, web ou os dois, e reestruturada: detecção de versão e estilo, inventário e grafo de providers, árvore de decisão de tipos, `ref`, ciclo de vida e family, assíncrono e retry, sessão/tenant, rotas, realtime/local-first, delta por plataforma, testes/lint e anti-padrões. Quem instalou com o nome antigo deve reinstalar ou renomear a pasta.
+
 - Wizard de instalação com opção Antigravity (IDE do Google): skills em `.agents/skills/` no projeto e `~/.gemini/config/skills/` no global, rules em `.agents/rules/`.
 
 - Referências de auditoria salvas concentradas em `docs/audits/features/{feature_name}/{version}/`, com caminho editável na chave `audit.output.dir` de `rules/flutter-audit-rules.md`, no mesmo espírito dos path templates do AgentSpec; wizard pergunta se instala as rules.

@@ -78,7 +78,7 @@ Prefere manual? Copia a pasta da skill para `.agents/skills/` do projeto, ou `.c
 
 ## 5 skills, 1 missão 🎯
 
-![5 skills, 1 missão: auditoria, arquitetura, performance, boas práticas e web com Riverpod, para Android, iOS e web](assets/cinco-skills.jpg)
+![5 skills, 1 missão: auditoria, arquitetura, performance, boas práticas e Riverpod, para Android, iOS e web](assets/cinco-skills.jpg)
 
 | Skill | Ela resolve | Você pede assim |
 |---|---|---|
@@ -86,7 +86,7 @@ Prefere manual? Copia a pasta da skill para `.agents/skills/` do projeto, ou `.c
 | 🏗️ [`flutter-architecture-audit`](docs/skills/flutter-architecture-audit.md) | Camadas, features, estado, DI, rotas e fronteiras | “Essa feature escala ou virou dívida?” |
 | ⚡ [`flutter-performance-audit`](docs/skills/flutter-performance-audit.md) | Jank, rebuild, lista, imagem, rede, cache e Flutter Web | “A tela de conversas trava; mede e acha o gargalo” |
 | ✅ [`flutter-best-practices-review`](docs/skills/flutter-best-practices-review.md) | Effective Dart, widgets, erros, testes, lints e PR | “Revisa esse PR como especialista sênior” |
-| 🌐 [`flutter-web-riverpod-audit`](docs/skills/flutter-web-riverpod-audit.md) | Painel SaaS web: Riverpod 3, go_router, multi-tenancy, realtime e local-first | “Audita meu painel Flutter Web com Riverpod” |
+| 🌊 [`flutter-riverpod-audit`](docs/skills/flutter-riverpod-audit.md) | Riverpod em mobile e web: providers, ciclo de vida, sessão/tenant, realtime e local-first | “Audita o Riverpod desse app” |
 
 Cada achado tem **um dono**. Nada de três skills apontando o mesmo problema com nomes diferentes e você no meio do fogo cruzado.
 
@@ -137,13 +137,13 @@ Revisa código e PR com Effective Dart, widgets, estado imutável, erros tipados
 </details>
 
 <details>
-<summary><strong>🌐 flutter-web-riverpod-audit — painel SaaS sem vazamento</strong></summary>
+<summary><strong>🌐 flutter-riverpod-audit — painel SaaS sem vazamento</strong></summary>
 
-A especialista em painel Flutter Web com Riverpod 3: multi-tenancy, sessão, permissões, realtime, local-first e conversas densas, onde o erro caro é dado de um cliente aparecendo para outro.
+A especialista em Riverpod, para mobile, web ou os dois: grafo de providers, ciclo de vida, sessão e tenant, realtime, local-first e telas densas, onde o erro caro é estado velho sobrevivendo à troca de conta.
 
 **Melhor forma de usar:** conte o modelo de tenancy, peça a matriz de tenant/sessão primeiro e confira permissão no servidor, não só botão escondido.
 
-📖 [Documentação completa da flutter-web-riverpod-audit](docs/skills/flutter-web-riverpod-audit.md)
+📖 [Documentação completa da flutter-riverpod-audit](docs/skills/flutter-riverpod-audit.md)
 
 </details>
 
@@ -175,7 +175,7 @@ Flutter roda em Android, iOS e web, mas o risco de cada plataforma é diferente.
 | Entrega | Tamanho do app, lojas, rollout gradual | Bundle, carregamento inicial, cache de assets | Web nova não quebra o mobile ainda na versão anterior da loja |
 | Performance | Startup e frame em aparelho representativo | Primeira tela útil e bundle no navegador | Baseline separado por plataforma, nunca um número só |
 
-Cada página de documentação detalha essa matriz para a sua skill: [auditoria completa](docs/skills/flutter-code-audit.md), [arquitetura](docs/skills/flutter-architecture-audit.md), [performance](docs/skills/flutter-performance-audit.md), [boas práticas](docs/skills/flutter-best-practices-review.md) e [web + Riverpod](docs/skills/flutter-web-riverpod-audit.md).
+Cada página de documentação detalha essa matriz para a sua skill: [auditoria completa](docs/skills/flutter-code-audit.md), [arquitetura](docs/skills/flutter-architecture-audit.md), [performance](docs/skills/flutter-performance-audit.md), [boas práticas](docs/skills/flutter-best-practices-review.md) e [Riverpod](docs/skills/flutter-riverpod-audit.md).
 
 ---
 
@@ -202,7 +202,7 @@ O caso completo, anonimizado e sem detalhe sensível do projeto, está em [docs/
 A gente varreu **224 repositórios** de skills além dos combos já conhecidos, passou pente fino em licença, manutenção, scripts e sobreposição, e fechou um mapa simples:
 
 1. **Base oficial**: `flutter/agent-plugins` cuida de arquitetura, testes e análise estática.
-2. **Núcleo de auditoria**: este repo cobre o buraco que a oficial não cobre, performance, auditoria/review e Riverpod/Web.
+2. **Núcleo de auditoria**: este repo cobre o buraco que a oficial não cobre, performance, auditoria/review e Riverpod.
 3. **Um complemento por especialidade**: BLoC, segurança, acessibilidade ou performance medida, só o que o seu projeto pede.
 
 E o que fica de fora? Repo sem licença, pacotão genérico multi-stack e instalador que baixa código sem você ler. O mapa completo, com matriz por stack e política de adoção segura, está em [docs/ecossistema-consolidado.md](docs/ecossistema-consolidado.md). A auditoria dos combos originais está em [docs/auditoria-combos.md](docs/auditoria-combos.md).
@@ -236,13 +236,13 @@ Ele aponta arquivo Dart gigante, `setState` espalhado, lista sem virtualização
 Não por padrão. Auditoria é somente leitura. Correção só com a sua autorização, em lotes revisáveis.
 
 **Serve para mobile, web ou os dois?**
-Os três. Antes de auditar, a skill pergunta o alvo com 3 opções, mobile, web ou web e mobile, e adapta o checklist e a medição a cada plataforma. Só a especialização `flutter-web-riverpod-audit` é web por definição, e ela confirma o alvo do mesmo jeito.
+Os três. Antes de auditar, a skill pergunta o alvo com 3 opções, mobile, web ou web e mobile, e adapta o checklist e a medição a cada plataforma. Inclusive a especialização `flutter-riverpod-audit`, que atende mobile, web ou os dois e confirma o alvo do mesmo jeito.
 
 **Preciso usar Riverpod?**
-Não. A skill de arquitetura detecta o padrão real, BLoC, Cubit, Provider, GetX ou legado, e audita o que existe. Só a especialização web é Riverpod, e ela diz isso no nome.
+Não. A skill de arquitetura detecta o padrão real, BLoC, Cubit, Provider, GetX ou legado, e audita o que existe. Só a especialização `flutter-riverpod-audit` é Riverpod, e ela diz isso no nome.
 
 **Substitui a skill oficial do Flutter?**
-Não, complementa. A oficial é a base; este núcleo cobre performance, auditoria e Riverpod/Web, que ela não cobre.
+Não, complementa. A oficial é a base; este núcleo cobre performance, auditoria e Riverpod, que ela não cobre.
 
 **Posso confiar no relatório?**
 Cada achado carrega evidência verificável e severidade honesta. O que não deu para provar vem marcado `[CONFIRMAR]`. Você decide com prova, não com fé.
@@ -283,7 +283,7 @@ skills/
   flutter-architecture-audit/    # camadas, fronteiras e dívida
   flutter-performance-audit/     # medição antes de otimização
   flutter-best-practices-review/ # Effective Dart, testes e PR
-  flutter-web-riverpod-audit/    # painel web, tenant e realtime
+  flutter-riverpod-audit/      # Riverpod mobile e web, sessão e realtime
 INSTALL.md                     # wizard de instalação guiado pelo agente
 rules/
   flutter-audit-rules.md         # caminho de salvamento editável (audit.output.dir)
