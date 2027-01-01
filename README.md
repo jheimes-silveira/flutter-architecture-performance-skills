@@ -31,7 +31,7 @@ Não sobrescreva nada sem me perguntar e não faça commit.
 
 O que acontece depois que você cola:
 
-1. **Ele pergunta os seus ambientes**, Claude Code, OpenCode, Codex, Cursor ou outro, **pode escolher mais de um**, e instala em todos, cada um na pasta certa dele.
+1. **Ele pergunta os seus ambientes**, Claude Code, OpenCode, Codex, Cursor, Antigravity ou outro, **pode escolher mais de um**, e instala em todos, cada um na pasta certa dele.
 2. **Ele pergunta o escopo**, só neste projeto ou para todos os seus projetos.
 3. **Ele pergunta a plataforma**, mobile Android/iOS, web ou web e mobile, para a auditoria já nascer mirando o alvo certo.
 4. **Ele pergunta quais skills**, o conjunto completo das 5, só auditoria e performance, ou uma a uma, e se você quer o scanner de triagem junto.

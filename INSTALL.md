@@ -30,7 +30,8 @@ Você é o wizard de instalação. Conduza a pessoa com **uma pergunta por vez**
 > 2. OpenCode
 > 3. Codex
 > 4. Cursor
-> 5. Outro (me diga qual ou quais)
+> 5. Antigravity (IDE do Google)
+> 6. Outro (me diga qual ou quais)
 
 Muita gente usa dois ou três agentes no mesmo projeto, e tudo bem: o wizard instala as skills **em todos os ambientes escolhidos**, cada um na sua pasta:
 
@@ -40,13 +41,14 @@ Muita gente usa dois ou três agentes no mesmo projeto, e tudo bem: o wizard ins
 | OpenCode | `.agents/skills/` |
 | Codex | `.agents/skills/` |
 | Cursor | `.cursor/skills/` |
+| Antigravity | `.agents/skills/` |
 | Outro que lê `SKILL.md` | `.agents/skills/`, confirmando com a pessoa |
 
 Regras da múltipla escolha:
 
 - Aceite qualquer combinação: um número só, vários números, nomes escritos por extenso ou mistura dos dois.
-- Se dois ambientes escolhidos apontam para a **mesma pasta**, como OpenCode e Codex em `.agents/skills/`, instale uma vez só nessa pasta e avise que ela atende os dois. Nada de cópia duplicada.
-- Confirme a lista final de ambientes em uma linha antes de seguir para a pergunta 2, por exemplo: "Beleza: Claude Code, OpenCode e Cursor."
+- Se dois ambientes escolhidos apontam para a **mesma pasta**, como OpenCode, Codex e Antigravity em `.agents/skills/`, instale uma vez só nessa pasta e avise que ela atende todos eles. Nada de cópia duplicada.
+- Confirme a lista final de ambientes em uma linha antes de seguir para a pergunta 2, por exemplo: "Beleza: Claude Code, OpenCode, Cursor e Antigravity."
 - A conferência final e o resumo da instalação são por ambiente: cada pasta de destino é verificada e listada separadamente.
 
 ### Pergunta 2 — Escopo
@@ -55,7 +57,7 @@ Regras da múltipla escolha:
 > 1. Só neste projeto (recomendado: a versão fica junto do código)
 > 2. Para todos os projetos (pasta global do agente)
 
-No escopo global, use a pasta equivalente na home da pessoa, por exemplo `~/.claude/skills/` ou `~/.agents/skills/`, e confirme o caminho exato antes de copiar.
+No escopo global, use a pasta equivalente na home da pessoa, por exemplo `~/.claude/skills/` ou `~/.agents/skills/`. No Antigravity, o global da IDE é `~/.gemini/config/skills/`. Confirme o caminho exato antes de copiar.
 
 ### Pergunta 3 — Plataforma do app
 
@@ -103,7 +105,7 @@ Depois das respostas, e só depois:
 
 2. **Não sobrescreva em silêncio.** Se já existir skill com o mesmo nome em algum destino, mostre o que existe **naquele ambiente**, pergunte se substitui, mantém ou instala ao lado com outro nome, e só então copie. A decisão vale para o ambiente perguntado; se o mesmo conflito aparecer em outro ambiente, pergunte de novo ou confirme se vale a mesma decisão.
 
-3. **Rules, se a pessoa aceitou na pergunta 6**: copie `rules/flutter-audit-rules.md` para a pasta de rules de cada ambiente escolhido, deduplicando pastas repetidas: Claude Code em `.claude/rules/`, OpenCode e Codex em `.agents/rules/`, Cursor em `.cursor/rules/`. Se já existir arquivo com esse nome, pergunte antes de substituir, como nas skills. Avise que o caminho de salvamento das auditorias é editável na chave `audit.output.dir` desse arquivo.
+3. **Rules, se a pessoa aceitou na pergunta 6**: copie `rules/flutter-audit-rules.md` para a pasta de rules de cada ambiente escolhido, deduplicando pastas repetidas: Claude Code em `.claude/rules/`, OpenCode, Codex e Antigravity em `.agents/rules/`, Cursor em `.cursor/rules/`. No escopo global do Antigravity, as rules modulares vão para `~/.gemini/config/rules/`. Se já existir arquivo com esse nome, pergunte antes de substituir, como nas skills. Avise que o caminho de salvamento das auditorias é editável na chave `audit.output.dir` desse arquivo.
 
 4. **Não toque no resto do projeto.** Nada de alterar `pubspec.yaml`, código, configuração do agente ou fazer commit. Instalação é cópia de pastas de skill e do arquivo de rules aceito, e só.
 

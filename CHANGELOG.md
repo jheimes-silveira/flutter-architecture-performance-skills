@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- Wizard de instalação com opção Antigravity (IDE do Google): skills em `.agents/skills/` no projeto e `~/.gemini/config/skills/` no global, rules em `.agents/rules/`.
+
 - Referências de auditoria salvas concentradas em `docs/audits/features/{feature_name}/{version}/`, com caminho editável na chave `audit.output.dir` de `rules/flutter-audit-rules.md`, no mesmo espírito dos path templates do AgentSpec; wizard pergunta se instala as rules.
 
 - Ecossistema consolidado de referência em `docs/ecossistema-consolidado.md`, após varredura de 224 repos novos e pente fino nas skills.
