@@ -78,6 +78,32 @@ lints e a estratégia de baseline.
 
 </details>
 
+## Matriz detalhada por plataforma
+
+A pergunta de plataforma vem antes de tudo: **1. Mobile (Android e/ou iOS)**, **2. Web** ou **3. Web e mobile**. A escolha fica registrada no relatório e define o checklist abaixo. Plataforma fora do escopo não entra no relatório, nem como sugestão.
+
+| Tema | 📱 Mobile (Android/iOS) | 🌐 Web | 📱🌐 Web e mobile |
+|---|---|---|---|
+| Entrada e navegação | Deep link do sistema, voltar do Android, gesto do iOS, estado restaurado após o app ser morto | Refresh (F5) no meio do fluxo, deep link colado no navegador, botão voltar do navegador, estado na URL | Mesmo fluxo testado dos dois jeitos; divergência de navegação mora numa interface, não espalhada na feature |
+| Ciclo de vida | Background/foreground, permissão negada e revogada, pouca memória, aparelho fraco representativo | Aba em segundo plano, sessão expirada, múltiplas abas abertas, cache do navegador | Sessão e cache limpos na troca de conta nas duas plataformas, provado, não presumido |
+| Dados e offline | Offline real, sincronização ao voltar a rede, armazenamento seguro do aparelho | Cache do navegador, local-first com limite de armazenamento, realtime com reconexão | Regra de sincronização única, armazenamento por plataforma atrás de interface |
+| Entrega | Tamanho do app, lojas, versões mínimas de Android/iOS, rollout gradual | Bundle e carregamento inicial, deferred loading, CDN e cache de assets | Release coordenada: o que sobe na web não quebra o mobile que ainda está na versão anterior da loja |
+| Acessibilidade | TalkBack e VoiceOver, alvo de toque, fonte ampliada do sistema | Leitor de tela no navegador, navegação por teclado, foco visível, contraste | Semântica compartilhada, verificação separada por plataforma |
+
+<details>
+<summary><strong>👉 Clique: alinhamento com a skill, seção por seção</strong></summary>
+
+Esta página espelha a skill `flutter-best-practices-review` na mesma ordem em que ela trabalha:
+
+1. **Pergunta de plataforma**: mobile, web ou web e mobile; convenção de plataforma fora do escopo não vira comentário.
+2. **Antes de revisar**: `pubspec.yaml`, `analysis_options.yaml`, regras do repositório, comandos oficiais de análise e teste.
+3. **Checklist**: Dart e modelagem, widgets e UI, estado e efeitos, dados e segurança básica, testes e lints.
+4. **Saída de review**: veredito, achados com severidade, pontos bons e fora de escopo declarado.
+
+Em mobile, permissão, armazenamento seguro e ciclo de vida entram no checklist de dados e segurança. Em web, estado na URL, foco de teclado e semântica no navegador entram no de widgets e UI. Nos dois, código específico de plataforma atrás de interface é boa prática; `if` de plataforma espalhado na feature é achado.
+
+</details>
+
 ## Combina bem com
 
 | Situação | Par ideal |

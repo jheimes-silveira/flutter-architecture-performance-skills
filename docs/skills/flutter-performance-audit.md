@@ -80,6 +80,33 @@ recomende a mudança se o número justificar.
 
 </details>
 
+## Matriz detalhada por plataforma
+
+A pergunta de plataforma vem antes de tudo: **1. Mobile (Android e/ou iOS)**, **2. Web** ou **3. Web e mobile**. A escolha fica registrada no relatório e define o checklist abaixo. Plataforma fora do escopo não entra no relatório, nem como sugestão.
+
+| Tema | 📱 Mobile (Android/iOS) | 🌐 Web | 📱🌐 Web e mobile |
+|---|---|---|---|
+| Entrada e navegação | Deep link do sistema, voltar do Android, gesto do iOS, estado restaurado após o app ser morto | Refresh (F5) no meio do fluxo, deep link colado no navegador, botão voltar do navegador, estado na URL | Mesmo fluxo testado dos dois jeitos; divergência de navegação mora numa interface, não espalhada na feature |
+| Ciclo de vida | Background/foreground, permissão negada e revogada, pouca memória, aparelho fraco representativo | Aba em segundo plano, sessão expirada, múltiplas abas abertas, cache do navegador | Sessão e cache limpos na troca de conta nas duas plataformas, provado, não presumido |
+| Dados e offline | Offline real, sincronização ao voltar a rede, armazenamento seguro do aparelho | Cache do navegador, local-first com limite de armazenamento, realtime com reconexão | Regra de sincronização única, armazenamento por plataforma atrás de interface |
+| Entrega | Tamanho do app, lojas, versões mínimas de Android/iOS, rollout gradual | Bundle e carregamento inicial, deferred loading, CDN e cache de assets | Release coordenada: o que sobe na web não quebra o mobile que ainda está na versão anterior da loja |
+| Acessibilidade | TalkBack e VoiceOver, alvo de toque, fonte ampliada do sistema | Leitor de tela no navegador, navegação por teclado, foco visível, contraste | Semântica compartilhada, verificação separada por plataforma |
+
+<details>
+<summary><strong>👉 Clique: alinhamento com a skill, seção por seção</strong></summary>
+
+Esta página espelha a skill `flutter-performance-audit` na mesma ordem em que ela trabalha:
+
+1. **Pergunta de plataforma**: mobile, web ou web e mobile; baseline é um por plataforma, nunca um número só para as duas.
+2. **Regras inegociáveis**: baseline primeiro, profile/release, uma mudança por lote, ganho só com número medido.
+3. **Baseline mínimo**: cenário crítico descrito com tela, ação, volume de dados e aparelho ou navegador.
+4. **Onde procurar**: rebuild e layout, listas/grids/chat, async/CPU/memória, rede e dados, e a seção específica de Flutter Web.
+5. **Saída**: veredito, baseline, achados, plano em lotes e resultado antes/depois, mais os anti-padrões.
+
+Em mobile, meça em aparelho representativo, incluindo um fraco, e olhe startup e tamanho do app. Em web, meça carregamento inicial, bundle e a primeira tela útil no navegador. Em web e mobile, o mesmo cenário crítico roda nas duas plataformas e os números ficam separados no relatório.
+
+</details>
+
 ## Combina bem com
 
 | Situação | Par ideal |

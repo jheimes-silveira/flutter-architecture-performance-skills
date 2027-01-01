@@ -86,6 +86,33 @@ Veja o formato em [examples/relatorio-exemplo.md](../../examples/relatorio-exemp
 
 </details>
 
+## Matriz detalhada por plataforma
+
+A pergunta de plataforma vem antes de tudo: **1. Mobile (Android e/ou iOS)**, **2. Web** ou **3. Web e mobile**. A escolha fica registrada no relatório e define o checklist abaixo. Plataforma fora do escopo não entra no relatório, nem como sugestão.
+
+| Tema | 📱 Mobile (Android/iOS) | 🌐 Web | 📱🌐 Web e mobile |
+|---|---|---|---|
+| Entrada e navegação | Deep link do sistema, voltar do Android, gesto do iOS, estado restaurado após o app ser morto | Refresh (F5) no meio do fluxo, deep link colado no navegador, botão voltar do navegador, estado na URL | Mesmo fluxo testado dos dois jeitos; divergência de navegação mora numa interface, não espalhada na feature |
+| Ciclo de vida | Background/foreground, permissão negada e revogada, pouca memória, aparelho fraco representativo | Aba em segundo plano, sessão expirada, múltiplas abas abertas, cache do navegador | Sessão e cache limpos na troca de conta nas duas plataformas, provado, não presumido |
+| Dados e offline | Offline real, sincronização ao voltar a rede, armazenamento seguro do aparelho | Cache do navegador, local-first com limite de armazenamento, realtime com reconexão | Regra de sincronização única, armazenamento por plataforma atrás de interface |
+| Entrega | Tamanho do app, lojas, versões mínimas de Android/iOS, rollout gradual | Bundle e carregamento inicial, deferred loading, CDN e cache de assets | Release coordenada: o que sobe na web não quebra o mobile que ainda está na versão anterior da loja |
+| Acessibilidade | TalkBack e VoiceOver, alvo de toque, fonte ampliada do sistema | Leitor de tela no navegador, navegação por teclado, foco visível, contraste | Semântica compartilhada, verificação separada por plataforma |
+
+<details>
+<summary><strong>👉 Clique: alinhamento com a skill, seção por seção</strong></summary>
+
+Esta página espelha a skill `flutter-code-audit` na mesma ordem em que ela trabalha:
+
+1. **Pergunta de plataforma**: mobile, web ou web e mobile, antes de qualquer análise.
+2. **Escopo e segurança**: alvo confirmado, somente leitura por padrão, segredo nunca copiado para o relatório.
+3. **Sequência**: inventário da stack, especialistas acionados, deduplicação com um dono por achado.
+4. **Severidade**: P0 é segurança e perda de dados; P3 é melhoria opcional, sem inflar drama.
+5. **Saída**: veredito executivo, achados priorizados, plano em lotes do lote 0 de contenção ao lote 3 de opcionais, o que não mexer agora, perguntas `[CONFIRMAR]` e gate de conclusão.
+
+Se esta página e a skill divergirem um dia, a skill manda: ela é a fonte que o agente executa.
+
+</details>
+
 ## Combina bem com
 
 | Situação | Par ideal |

@@ -80,6 +80,34 @@ O caso real anonimizado que originou esta especialização está em [docs/aplica
 
 </details>
 
+## Matriz detalhada por plataforma
+
+A pergunta de plataforma vem antes de tudo: **1. Mobile (Android e/ou iOS)**, **2. Web** ou **3. Web e mobile**. A escolha fica registrada no relatório e define o checklist abaixo. Plataforma fora do escopo não entra no relatório, nem como sugestão.
+
+| Tema | 📱 Mobile (Android/iOS) | 🌐 Web | 📱🌐 Web e mobile |
+|---|---|---|---|
+| Entrada e navegação | Deep link do sistema, voltar do Android, gesto do iOS, estado restaurado após o app ser morto | Refresh (F5) no meio do fluxo, deep link colado no navegador, botão voltar do navegador, estado na URL | Mesmo fluxo testado dos dois jeitos; divergência de navegação mora numa interface, não espalhada na feature |
+| Ciclo de vida | Background/foreground, permissão negada e revogada, pouca memória, aparelho fraco representativo | Aba em segundo plano, sessão expirada, múltiplas abas abertas, cache do navegador | Sessão e cache limpos na troca de conta nas duas plataformas, provado, não presumido |
+| Dados e offline | Offline real, sincronização ao voltar a rede, armazenamento seguro do aparelho | Cache do navegador, local-first com limite de armazenamento, realtime com reconexão | Regra de sincronização única, armazenamento por plataforma atrás de interface |
+| Entrega | Tamanho do app, lojas, versões mínimas de Android/iOS, rollout gradual | Bundle e carregamento inicial, deferred loading, CDN e cache de assets | Release coordenada: o que sobe na web não quebra o mobile que ainda está na versão anterior da loja |
+| Acessibilidade | TalkBack e VoiceOver, alvo de toque, fonte ampliada do sistema | Leitor de tela no navegador, navegação por teclado, foco visível, contraste | Semântica compartilhada, verificação separada por plataforma |
+
+<details>
+<summary><strong>👉 Clique: alinhamento com a skill, seção por seção</strong></summary>
+
+Esta página espelha a skill `flutter-web-riverpod-audit` na mesma ordem em que ela trabalha:
+
+1. **Pergunta de plataforma**: confirma o alvo nas 3 opções; só mobile redireciona para a skill irmã, web e mobile audita aqui só o delta web.
+2. **Mapa obrigatório**: Riverpod, rotas, dados, identidade, UI e entrega, antes de qualquer achado.
+3. **Arquitetura**: providers, ciclo de vida, fronteira com as skills irmãs de arquitetura e performance.
+4. **Performance web e conversas**: bundle, realtime, cache local-first e telas densas medidas.
+5. **Qualidade e risco**: permissão no servidor, vazamento entre tenants como P0.
+6. **Saída**: matriz de contexto tenant/sessão e cenários medidos.
+
+Se o produto também tem app Android/iOS, a matriz de contexto ganha uma coluna por plataforma: a mesma conta trocando de empresa no mobile e na web precisa provar a mesma limpeza de sessão, cache e rascunho.
+
+</details>
+
 ## Combina bem com
 
 | Situação | Par ideal |
