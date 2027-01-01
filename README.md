@@ -97,6 +97,10 @@ python3 scripts/flutter_audit_scan.py /caminho/do/projeto-flutter --json
 
 Ele detecta dependências conhecidas, arquivos Dart grandes, `setState`, lista com `children`, `shrinkWrap`, `print`, TODO/FIXME, `dynamic`, force unwrap e duplicidade Dio/http.
 
+## Ecossistema consolidado
+
+Varredura de 224 repos novos, fontes oficiais, complementos por especialidade, matriz por stack e política de adoção segura estão em [docs/ecossistema-consolidado.md](docs/ecossistema-consolidado.md). Resumo: base oficial `flutter/agent-plugins`, este núcleo para o buraco sem skill oficial (performance, auditoria e Riverpod/Web) e no máximo um complemento por especialidade.
+
 ## Por que este repositório existe
 
 Os combos prontos foram auditados antes: oficial do Flutter, boas práticas da comunidade, auditores de performance e pacotes Riverpod. Cada um resolve uma parte, mas juntos eles conflitam de stack, repetem auditor e, em alguns casos, trazem script ou fluxo externo que exige leitura prévia.
