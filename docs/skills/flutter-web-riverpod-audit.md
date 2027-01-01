@@ -117,3 +117,8 @@ Se o produto também tem app Android/iOS, a matriz de contexto ganha uma coluna 
 | Router monolítico | [flutter-architecture-audit](flutter-architecture-audit.md) |
 
 [← Voltar ao README](../../README.md)
+
+
+## Onde a auditoria salva as referências
+
+Somente leitura não salva nada. Pediu para salvar, tudo fica concentrado em `docs/audits/features/{feature_name}/{version}/` — relatório, evidências, baselines e acompanhamentos da mesma feature e versão, no mesmo espírito dos path templates do AgentSpec. O local é editável na chave `audit.output.dir` do arquivo de rules `flutter-audit-rules.md`; sem rules, vale esse padrão. Detalhe no [README](../../README.md#onde-ficam-as-referências-da-auditoria-).
