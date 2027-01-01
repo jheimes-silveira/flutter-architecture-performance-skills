@@ -32,7 +32,7 @@ Documentação normativa que toda skill deve citar em vez de reinventar:
 | `flutter-architecture-audit` | Fronteiras, camadas, estado/DI, modularização, dívida arquitetural | Jank, rebuild, bundle |
 | `flutter-performance-audit` | Baseline, jank, rebuild, listas, memória, rede, bundle web | Decisão de camadas ou convenção de código |
 | `flutter-best-practices-review` | Effective Dart, widgets, erros, testes, lints, qualidade de PR | Auditoria completa de codebase |
-| `flutter-web-riverpod-audit` | Delta Flutter Web + Riverpod: tenant, sessão, realtime, cache local-first, telas densas | Arquitetura/performance genéricas, que ela delega às irmãs |
+| `flutter-riverpod-audit` | Delta Riverpod em mobile e web: grafo de providers, ciclo de vida, tenant, sessão, realtime, cache local-first, telas densas | Arquitetura/performance genéricas, que ela delega às irmãs |
 
 Regra de composição: um achado tem um dono. Quando duas skills discordam, vence nesta ordem: documentação oficial, núcleo deste repo, complemento de terceiro.
 
