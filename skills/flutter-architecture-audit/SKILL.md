@@ -1,6 +1,6 @@
 ---
 name: flutter-architecture-audit
-description: Audita arquitetura Flutter/Dart (Clean Architecture, MVVM, feature-first, Riverpod, BLoC/Cubit, Provider, GetX, go_router, DI, repositories, services, modularização e fronteiras entre camadas). Use ao revisar estrutura, decidir onde um código pertence, avaliar dívida arquitetural ou planejar refatoração sem reescrever o app.
+description: Audita arquitetura Flutter/Dart (Clean Architecture, MVVM, feature-first, Riverpod, BLoC/Cubit, Provider, GetX, go_router, DI, repositories, services, modularização e fronteiras entre camadas). Use ao revisar estrutura, decidir onde um código pertence, avaliar dívida arquitetural ou planejar refatoração sem reescrever o app (architecture audit, boundaries, layering). Não use para jank/rebuild/bundle, que são de flutter-performance-audit, nem para o delta web/Riverpod de tenant e realtime.
 ---
 
 # Flutter Architecture Audit
@@ -108,3 +108,11 @@ Não infle severidade para parecer rigoroso.
 - Transformar toda feature em package antes de existir parede de compilação útil.
 - Trocar a biblioteca de estado como primeira recomendação.
 - Confundir quantidade de pastas com qualidade arquitetural.
+
+## Referências oficiais
+
+- Guia de arquitetura: https://docs.flutter.dev/app-architecture/guide
+- Recomendações: https://docs.flutter.dev/app-architecture/recommendations
+- Skill oficial complementar: https://github.com/flutter/agent-plugins
+
+A fonte oficial recomenda UI/Data com MVVM e camada de domínio condicional. Não imponha Clean Architecture completa além do que o custo atual do projeto paga.
