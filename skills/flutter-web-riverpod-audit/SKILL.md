@@ -7,6 +7,15 @@ description: Audita painel Flutter Web com Riverpod 3, go_router, Dio/Supabase, 
 
 Especialização para painel web denso, onde arquitetura, permissão e performance se encontram. Fronteira: achado genérico de camada pertence a `flutter-architecture-audit`; gargalo medido pertence a `flutter-performance-audit`; aqui ficam tenant, sessão, realtime, cache local-first e o custo específico da web.
 
+## Pergunta de plataforma, antes de auditar
+
+Esta skill é a especialização **web**. Mesmo assim, confirme o alvo antes de auditar, com as 3 opções do conjunto: **1. Mobile**, **2. Web**, **3. Web e mobile**.
+
+- Se a resposta for **web**, siga nesta skill.
+- Se for **web e mobile**, audite aqui só o delta web/Riverpod e delegue o delta mobile às skills irmãs, declarando a divisão no relatório.
+- Se for só **mobile**, pare e redirecione para `flutter-code-audit` ou a skill irmã do tema. Não force especialização web em app mobile.
+- Se o usuário já disse a plataforma no pedido, não pergunte de novo: confirme em uma linha e siga.
+
 ## Mapa obrigatório
 
 - Riverpod: providers, notifiers, escopos, overrides, observers e ciclo de vida;
