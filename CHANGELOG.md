@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- Referências de auditoria salvas concentradas em `docs/audits/features/{feature_name}/{version}/`, com caminho editável na chave `audit.output.dir` de `rules/flutter-audit-rules.md`, no mesmo espírito dos path templates do AgentSpec; wizard pergunta se instala as rules.
+
 - Ecossistema consolidado de referência em `docs/ecossistema-consolidado.md`, após varredura de 224 repos novos e pente fino nas skills.
 - Fronteiras explícitas entre as 5 skills, com gatilho negativo nas descrições e regra de dono do achado.
 - Referências oficiais de arquitetura, performance e Effective Dart dentro das skills.

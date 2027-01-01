@@ -31,7 +31,7 @@ Não sobrescreva nada sem me perguntar e não faça commit.
 
 O que acontece depois que você cola:
 
-1. **Ele pergunta o seu ambiente**, Claude Code, OpenCode, Codex, Cursor ou outro, e já sabe a pasta certa de cada um.
+1. **Ele pergunta os seus ambientes**, Claude Code, OpenCode, Codex, Cursor ou outro, **pode escolher mais de um**, e instala em todos, cada um na pasta certa dele.
 2. **Ele pergunta o escopo**, só neste projeto ou para todos os seus projetos.
 3. **Ele pergunta a plataforma**, mobile Android/iOS, web ou web e mobile, para a auditoria já nascer mirando o alvo certo.
 4. **Ele pergunta quais skills**, o conjunto completo das 5, só auditoria e performance, ou uma a uma, e se você quer o scanner de triagem junto.
@@ -259,6 +259,22 @@ Se isso te poupou uma tarde de caça ao gargalo, deixa uma ⭐ e me conta o que 
 
 ---
 
+## Onde ficam as referências da auditoria 📁
+
+Auditoria somente leitura não salva nada. Mas quando você pede para salvar o relatório, nada de arquivo solto perdido na raiz do repo: tudo fica **concentrado** em um lugar só, por feature e versão, no mesmo espírito dos path templates do [AgentSpec](https://github.com/jheimes-silveira/agent-spec):
+
+```text
+docs/audits/features/{feature_name}/{version}/
+  README.md                                  # índice da auditoria
+  audit-{skill}-{YYYY-MM-DD}.md              # relatório
+  baseline-{YYYY-MM-DD}.md                   # medições, quando houver
+  evidence/                                  # capturas, traces e anexos
+```
+
+Exemplo real: a auditoria de performance da feature de conversas mora em `docs/audits/features/conversas/v1/`, e a rodada seguinte de acompanhamento continua na mesma versão. Versão nova, `v2`, só quando você pede uma auditoria completa nova ou o escopo muda de verdade.
+
+E o local é **seu**: ele é configurável no arquivo de rules [`rules/flutter-audit-rules.md`](rules/flutter-audit-rules.md), na chave `audit.output.dir`. Quer concentrar junto das specs, em `docs/specs/features/{feature_name}/{version}/audits/`? Edita a rule e pronto, as skills seguem o novo caminho sem tocar no texto delas. O wizard de instalação já copia esse arquivo de rules para o seu projeto, editável do seu jeito.
+
 ## Estrutura do repo
 
 ```text
@@ -269,6 +285,8 @@ skills/
   flutter-best-practices-review/ # Effective Dart, testes e PR
   flutter-web-riverpod-audit/    # painel web, tenant e realtime
 INSTALL.md                     # wizard de instalação guiado pelo agente
+rules/
+  flutter-audit-rules.md         # caminho de salvamento editável (audit.output.dir)
 docs/
   skills/                        # documentação interativa de cada skill
   ecossistema-consolidado.md     # o mapa completo de referência
