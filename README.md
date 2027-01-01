@@ -52,13 +52,70 @@ Prefere manual? Copia a pasta da skill para `.agents/skills/` do projeto, ou `.c
 
 | Skill | Ela resolve | Você pede assim |
 |---|---|---|
-| 🔍 `flutter-code-audit` | Auditoria completa e deduplicada, com plano em lotes | “Audita esse projeto antes da release, somente leitura” |
-| 🏗️ `flutter-architecture-audit` | Camadas, features, estado, DI, rotas e fronteiras | “Essa feature escala ou virou dívida?” |
-| ⚡ `flutter-performance-audit` | Jank, rebuild, lista, imagem, rede, cache e Flutter Web | “A tela de conversas trava; mede e acha o gargalo” |
-| ✅ `flutter-best-practices-review` | Effective Dart, widgets, erros, testes, lints e PR | “Revisa esse PR como especialista sênior” |
-| 🌐 `flutter-web-riverpod-audit` | Painel SaaS web: Riverpod 3, go_router, multi-tenancy, realtime e local-first | “Audita meu painel Flutter Web com Riverpod” |
+| 🔍 [`flutter-code-audit`](docs/skills/flutter-code-audit.md) | Auditoria completa e deduplicada, com plano em lotes | “Audita esse projeto antes da release, somente leitura” |
+| 🏗️ [`flutter-architecture-audit`](docs/skills/flutter-architecture-audit.md) | Camadas, features, estado, DI, rotas e fronteiras | “Essa feature escala ou virou dívida?” |
+| ⚡ [`flutter-performance-audit`](docs/skills/flutter-performance-audit.md) | Jank, rebuild, lista, imagem, rede, cache e Flutter Web | “A tela de conversas trava; mede e acha o gargalo” |
+| ✅ [`flutter-best-practices-review`](docs/skills/flutter-best-practices-review.md) | Effective Dart, widgets, erros, testes, lints e PR | “Revisa esse PR como especialista sênior” |
+| 🌐 [`flutter-web-riverpod-audit`](docs/skills/flutter-web-riverpod-audit.md) | Painel SaaS web: Riverpod 3, go_router, multi-tenancy, realtime e local-first | “Audita meu painel Flutter Web com Riverpod” |
 
 Cada achado tem **um dono**. Nada de três skills apontando o mesmo problema com nomes diferentes e você no meio do fogo cruzado.
+
+Clica numa skill da tabela para abrir a documentação dela, ou expande aqui mesmo para ver o que cada uma faz e a melhor forma de usar: 👇
+
+<details>
+<summary><strong>🔍 flutter-code-audit — a auditoria completa</strong></summary>
+
+É o maestro: chama as outras skills, deduplica os achados e entrega veredito, maior força, maior risco, achados P0-P3 com evidência e plano em lotes, incluindo o que **não** mexer agora.
+
+**Melhor forma de usar:** instale o conjunto completo, peça somente leitura na primeira rodada e autorize um lote por vez, contenção primeiro.
+
+📖 [Documentação completa da flutter-code-audit](docs/skills/flutter-code-audit.md)
+
+</details>
+
+<details>
+<summary><strong>🏗️ flutter-architecture-audit — a estrutura aguenta crescer?</strong></summary>
+
+Detecta o padrão que o projeto realmente usa, Riverpod, BLoC, Cubit, Provider, GetX ou legado, e audita camadas, features, estado, DI, rotas e fronteiras sem impor a arquitetura da moda.
+
+**Melhor forma de usar:** comece por uma feature representativa, conte o sintoma em vez da solução e valide a evolução em piloto antes de replicar.
+
+📖 [Documentação completa da flutter-architecture-audit](docs/skills/flutter-architecture-audit.md)
+
+</details>
+
+<details>
+<summary><strong>⚡ flutter-performance-audit — medir antes de otimizar</strong></summary>
+
+Caça jank, rebuild excessivo, lista sem virtualização, imagem pesada, rede e cache, sempre com baseline e medição em profile/release. Sem número, sem promessa de ganho.
+
+**Melhor forma de usar:** descreva o cenário crítico com precisão, registre o baseline, ataque um gargalo por vez e meça de novo no mesmo cenário.
+
+📖 [Documentação completa da flutter-performance-audit](docs/skills/flutter-performance-audit.md)
+
+</details>
+
+<details>
+<summary><strong>✅ flutter-best-practices-review — revisão de especialista sênior</strong></summary>
+
+Revisa código e PR com Effective Dart, widgets, estado imutável, erros tipados, testes, lints, acessibilidade e segurança básica, com comentário acionável e severidade honesta.
+
+**Melhor forma de usar:** aponte o PR ou os arquivos exatos, diga o que a mudança deveria fazer e peça bloqueante, importante e sugestão separados.
+
+📖 [Documentação completa da flutter-best-practices-review](docs/skills/flutter-best-practices-review.md)
+
+</details>
+
+<details>
+<summary><strong>🌐 flutter-web-riverpod-audit — painel SaaS sem vazamento</strong></summary>
+
+A especialista em painel Flutter Web com Riverpod 3: multi-tenancy, sessão, permissões, realtime, local-first e conversas densas, onde o erro caro é dado de um cliente aparecendo para outro.
+
+**Melhor forma de usar:** conte o modelo de tenancy, peça a matriz de tenant/sessão primeiro e confira permissão no servidor, não só botão escondido.
+
+📖 [Documentação completa da flutter-web-riverpod-audit](docs/skills/flutter-web-riverpod-audit.md)
+
+</details>
 
 ---
 
@@ -163,6 +220,7 @@ skills/
   flutter-best-practices-review/ # Effective Dart, testes e PR
   flutter-web-riverpod-audit/    # painel web, tenant e realtime
 docs/
+  skills/                        # documentação interativa de cada skill
   ecossistema-consolidado.md     # o mapa completo de referência
   auditoria-combos.md            # forças, limites e riscos dos combos
   aplicacao-painel-flutter-web.md
