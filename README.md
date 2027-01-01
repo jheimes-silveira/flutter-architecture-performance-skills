@@ -14,6 +14,22 @@ Funciona no Claude Code, OpenCode, Codex, Cursor e em qualquer agente que leia o
 
 ---
 
+## Instala colando um texto 🧙
+
+Não quer caçar pasta de skill na mão? Nem precisa. Copia o texto abaixo, cola no seu agente, Claude Code, OpenCode, Codex, Cursor ou outro que leia `SKILL.md`, e o **wizard de instalação** conduz você com uma pergunta por vez: ambiente, escopo do projeto ou global, plataforma mobile, web ou web e mobile, quais skills e se quer o scanner. Depois ele instala no lugar certo para o seu ambiente, sem sobrescrever nada sem perguntar e sem fazer commit.
+
+```text
+Instale as skills do repositório
+https://github.com/jheimes-silveira/flutter-architecture-performance-skills
+seguindo o wizard do arquivo INSTALL.md desse repositório.
+Conduza com uma pergunta por vez e só instale depois das minhas respostas.
+Não sobrescreva nada sem me perguntar e não faça commit.
+```
+
+O roteiro completo do wizard, com a tabela de destino por ambiente e o resumo final que ele entrega, está em [INSTALL.md](INSTALL.md). Prefere instalar na mão? Segue o passo a passo logo abaixo, funciona igual.
+
+---
+
 ## Comece em 3 passos 🚀
 
 ![Comece em 3 passos: instala, escolhe a plataforma mobile, web ou web + mobile, recebe o plano](assets/comece-3-passos.jpg)
@@ -240,6 +256,7 @@ skills/
   flutter-performance-audit/     # medição antes de otimização
   flutter-best-practices-review/ # Effective Dart, testes e PR
   flutter-web-riverpod-audit/    # painel web, tenant e realtime
+INSTALL.md                     # wizard de instalação guiado pelo agente
 docs/
   skills/                        # documentação interativa de cada skill
   ecossistema-consolidado.md     # o mapa completo de referência
