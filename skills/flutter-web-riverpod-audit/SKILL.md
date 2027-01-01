@@ -1,11 +1,11 @@
 ---
 name: flutter-web-riverpod-audit
-description: Audita painel Flutter Web com Riverpod 3, go_router, Dio/Supabase, Design System, multi-tenancy, permissões, cache local-first e telas densas como conversas/chat. Use em SaaS web, admin, CRM, atendimento e apps Flutter Web com realtime ou sincronização.
+description: Audita painel Flutter Web com Riverpod 3, go_router, Dio/Supabase, Design System, multi-tenancy, permissões, cache local-first e telas densas como conversas/chat. Use em SaaS web, admin, CRM, atendimento e apps Flutter Web com realtime ou sincronização (Riverpod audit, web panel, multi-tenant). Ela delega arquitetura e performance genéricas às skills irmãs e só acrescenta o delta web/Riverpod; não use em app mobile ou sem Riverpod.
 ---
 
 # Flutter Web + Riverpod Audit
 
-Especialização para painel web denso, onde arquitetura, permissão e performance se encontram.
+Especialização para painel web denso, onde arquitetura, permissão e performance se encontram. Fronteira: achado genérico de camada pertence a `flutter-architecture-audit`; gargalo medido pertence a `flutter-performance-audit`; aqui ficam tenant, sessão, realtime, cache local-first e o custo específico da web.
 
 ## Mapa obrigatório
 
@@ -62,3 +62,9 @@ Use o formato de `flutter-code-audit`, acrescentando:
 ```
 
 Não recomende trocar Riverpod, sair do Flutter Web ou adotar fornecedor de sync antes de medir e esgotar o lote mínimo.
+
+## Referências oficiais
+
+- Performance web: https://docs.flutter.dev/perf/web-performance
+- Arquitetura: https://docs.flutter.dev/app-architecture/guide
+- Riverpod e BLoC oficiais não publicam skills; trate skill de terceiro de Riverpod com auditoria maior e pin de commit.
