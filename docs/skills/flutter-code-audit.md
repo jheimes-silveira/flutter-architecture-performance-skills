@@ -12,7 +12,7 @@
 ## O que ela faz
 
 - Mapeia a stack real do projeto antes de julgar qualquer coisa.
-- Orquestra arquitetura, performance, boas práticas e, quando couber, Flutter Web + Riverpod.
+- Orquestra arquitetura, performance, boas práticas e, quando couber, Riverpod em mobile e web.
 - Deduplica: cada achado tem **um dono**, nada de três skills gritando o mesmo problema.
 - Entrega veredito executivo, maior força, maior risco, achados P0-P3 com evidência `arquivo:linha` e plano em lotes pequenos e reversíveis.
 - Diz explicitamente o que **não mexer agora**. Às vezes a melhor refatoração é nenhuma.
@@ -117,7 +117,7 @@ Se esta página e a skill divergirem um dia, a skill manda: ela é a fonte que o
 
 | Situação | Par ideal |
 |---|---|
-| Painel Flutter Web com Riverpod | [flutter-web-riverpod-audit](flutter-web-riverpod-audit.md) entra como especialista |
+| App ou painel com Riverpod | [flutter-riverpod-audit](flutter-riverpod-audit.md) entra como especialista |
 | Tela específica travando | [flutter-performance-audit](flutter-performance-audit.md) aprofunda o gargalo |
 | Dúvida estrutural de uma feature | [flutter-architecture-audit](flutter-architecture-audit.md) detalha as fronteiras |
 

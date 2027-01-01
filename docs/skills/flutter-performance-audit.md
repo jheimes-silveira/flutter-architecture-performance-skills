@@ -112,7 +112,7 @@ Em mobile, meça em aparelho representativo, incluindo um fraco, e olhe startup 
 | Situação | Par ideal |
 |---|---|
 | Gargalo nasceu de acoplamento | [flutter-architecture-audit](flutter-architecture-audit.md) |
-| Conversas densas em painel web | [flutter-web-riverpod-audit](flutter-web-riverpod-audit.md) |
+| Conversas densas em painel web | [flutter-riverpod-audit](flutter-riverpod-audit.md) |
 | Auditoria completa pré-release | [flutter-code-audit](flutter-code-audit.md) |
 
 [← Voltar ao README](../../README.md)
