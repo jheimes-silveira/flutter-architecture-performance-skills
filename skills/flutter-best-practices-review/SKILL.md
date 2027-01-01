@@ -1,6 +1,6 @@
 ---
 name: flutter-best-practices-review
-description: Revisa boas práticas Flutter/Dart (Effective Dart, widgets, estado imutável, erros tipados, testes, lints, acessibilidade, Design System, segurança básica e qualidade de PR). Use ao escrever, revisar ou refatorar código Flutter, preparar PR ou definir padrões do time.
+description: Revisa boas práticas Flutter/Dart (Effective Dart, widgets, estado imutável, erros tipados, testes, lints, acessibilidade, Design System, segurança básica e qualidade de PR). Use ao escrever, revisar ou refatorar código Flutter, preparar PR, revisar diff ou definir padrões do time (code review, best practices, Effective Dart). Não use para auditoria completa de codebase, que é de flutter-code-audit.
 ---
 
 # Flutter Best Practices Review
@@ -83,3 +83,10 @@ Ordene por severidade e seja específico:
 ```
 
 Não transforme preferência pessoal em bloqueio. Se a regra não está no projeto, proponha adotá-la separadamente.
+
+## Referências oficiais
+
+- Effective Dart: https://dart.dev/effective-dart
+- Análise estática oficial: skill `dart-run-static-analysis` em https://github.com/flutter/agent-plugins
+
+Regra sem lint ou sem custo demonstrável é preferência, não achado.
