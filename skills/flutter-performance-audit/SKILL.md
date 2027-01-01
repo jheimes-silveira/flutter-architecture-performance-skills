@@ -7,6 +7,23 @@ description: Audita performance Flutter/Dart com medição (jank, rebuilds, list
 
 Performance sem medição é opinião. Primeiro prove onde o tempo vai, depois otimize o gargalo dominante.
 
+## Pergunta de plataforma, antes de auditar
+
+Antes de qualquer análise, pergunte ao usuário qual é o alvo da auditoria, com estas 3 opções:
+
+1. **Mobile** (Android e/ou iOS)
+2. **Web** (Flutter Web)
+3. **Web e mobile** (mesmo código nas duas plataformas)
+
+Regras da pergunta:
+
+- Se o usuário já disse a plataforma no pedido, não pergunte de novo: confirme em uma linha e siga.
+- Se o repositório só tem uma plataforma (por exemplo, sem pasta `web/` ou sem `android/`/`ios/`), aponte o que detectou e confirme a opção em vez de assumir em silêncio.
+- Registre a escolha no relatório. Achado de plataforma fora do escopo escolhido não entra, nem como sugestão.
+- **Mobile**: audite startup, permissões, ciclo de vida, offline, platform channels, tamanho do app, lojas e performance em aparelho real ou representativo.
+- **Web**: audite bundle e carregamento inicial, refresh e deep link, estado na URL, responsividade, acessibilidade no navegador e cache do navegador.
+- **Web e mobile**: audite o código compartilhado uma vez e o delta de cada plataforma separado; aponte onde a divergência deveria morar (conditional import, interface de plataforma) e onde ela vazou para a feature. Baseline de performance é um por plataforma, nunca um número só para as duas.
+
 ## Regras inegociáveis
 
 1. Comece somente leitura e com baseline. Sem baseline, o primeiro entregável é o plano de medição.
